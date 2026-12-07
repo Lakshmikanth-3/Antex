@@ -192,6 +192,16 @@ Tenor v1, Tenor v2, the mock vault, all 245 tests and the web app were written, 
 
 Reference interest rates are owner-set within bounds; one allowlisted dealer; 50 USDC cap per trade; not audited by a third party; no legal ISDA agreement behind the on-chain terms; testnet price comes from a mock feed the owner updates.
 
+## Regulatory position
+
+> Draft, not legal advice. To be reviewed by a qualified lawyer before any pilot with real businesses.
+
+- **Non-custodial software.** Antex is a set of smart contracts and a web app. Users and dealers sign every transaction in their own wallets; margin sits in the contract under its rules, and the owner cannot move user funds (covered by tests).
+- **Allowlisted dealers.** Only dealers on the owner-managed allowlist can quote. Today there is one dealer.
+- **Each party handles its own compliance.** Users and dealers are responsible for the rules that apply to them where they are, including any rules on FX derivatives, KYC and tax.
+- **Regulated activity through licensed partners.** If offering forwards to businesses requires a licence in a market, Antex will work with licensed partners there rather than act as the regulated party itself.
+- **No compliance claim.** Antex is not licensed by any regulator and does not claim to be compliant in any jurisdiction. It is capped at 50 USDC per trade and not audited by a third party.
+
 ## Roadmap
 
 1. Netting across all of a defaulter's trades, with pro-rata shortfall.
