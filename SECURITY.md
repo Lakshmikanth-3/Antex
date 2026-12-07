@@ -2,7 +2,7 @@
 
 ## Status
 
-Tenor is **unaudited**. No third-party security firm has reviewed the contracts. They were checked by automated review passes in Arc Studio, Slither, and the Foundry test suite (unit, fuzz and invariant tests). Each trade is capped at **50 USDC**. Do not use it with funds you cannot afford to lose.
+Antex is **unaudited**. No third-party security firm has reviewed the contracts. They were checked by automated review passes in Arc Studio, Slither, and the Foundry test suite (unit, fuzz and invariant tests). Each trade is capped at **50 USDC**. Do not use it with funds you cannot afford to lose.
 
 ## Scope
 

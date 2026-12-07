@@ -1,7 +1,7 @@
 {
-  "name": "tenor",
+  "name": "antex",
   "version": "2.0.0",
-  "description": "Deliverable EUR/USD FX forwards on Arc: USDC margin, atomic USDC/EURC settlement, Chainlink pricing, optional Circle USYC yield.",
+  "description": "Antex: Deliverable EUR/USD FX forwards on Arc: USDC margin, atomic USDC/EURC settlement, Chainlink pricing, optional Circle USYC yield.",
   "license": "MIT",
   "repository": {
     "type": "git",

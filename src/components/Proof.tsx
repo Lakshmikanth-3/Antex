@@ -46,13 +46,13 @@ export function Proof() {
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-8">
       <h1 className="display mb-1 text-3xl font-semibold text-ink">Proof</h1>
       <p className="mb-6 max-w-xl text-muted">
-        Everything here is read from {net.label} in your browser: the contracts, every Tenor event since deployment, and the totals computed from them.
+        Everything here is read from {net.label} in your browser: the contracts, every Antex event since deployment, and the totals computed from them.
       </p>
 
       {!net.tenor ? (
         <div className="mb-6">
-          <Notice tone="info" title={`Tenor is not deployed on ${net.label} yet`}>
-            No Tenor address is configured for this network, so there is no activity to show. The token contracts below are real; switch to Testnet to see live history.
+          <Notice tone="info" title={`Antex is not deployed on ${net.label} yet`}>
+            No Antex address is configured for this network, so there is no activity to show. The token contracts below are real; switch to Testnet to see live history.
           </Notice>
         </div>
       ) : null}
@@ -65,10 +65,10 @@ export function Proof() {
 
       <div className="space-y-6">
         <Card>
-          <SectionTitle hint={net.deployBlock !== undefined ? `Tenor deploy block ${net.deployBlock.toString()}` : 'Tenor deploy block not set'}>Contracts</SectionTitle>
+          <SectionTitle hint={net.deployBlock !== undefined ? `Antex deploy block ${net.deployBlock.toString()}` : 'Antex deploy block not set'}>Contracts</SectionTitle>
           <ul className="divide-y divide-line text-sm">
             {[
-              net.tenor ? { label: 'Tenor', note: 'Forwards, margin and settlement', address: net.tenor } : undefined,
+              net.tenor ? { label: 'Antex', note: 'Forwards, margin and settlement (contract name: Tenor)', address: net.tenor } : undefined,
               chain.data?.vault
                 ? { label: 'Yield vault', note: vaultLabel(kind), address: chain.data.vault }
                 : net.tenor && chain.data

@@ -114,7 +114,7 @@ export function RoleDashboard({ role }: { role: Role }) {
       {role === 'dealer' && isConnected && allowed.data === false ? (
         <div className="mb-6">
           <Notice tone="warn" title="Only allowlisted dealers can sign quotes">
-            This wallet is not on the dealer allowlist, so a quote it signs is rejected with DealerNotAllowed. You can still deposit margin and withdraw, but ask the Tenor owner to allowlist
+            This wallet is not on the dealer allowlist, so a quote it signs is rejected with DealerNotAllowed. You can still deposit margin and withdraw, but ask the Antex owner to allowlist
             your address before you sign. If you meant to hedge, switch to Business above.
           </Notice>
         </div>
@@ -124,7 +124,7 @@ export function RoleDashboard({ role }: { role: Role }) {
         <SectionTitle hint={loading ? 'Reading your wallet…' : undefined}>Your steps</SectionTitle>
         {isConnected ? (
           <div className="mb-4 grid grid-cols-2 gap-5 sm:grid-cols-4">
-            <Stat label="Free margin" value={bal.data ? fmtToken(bal.data.freeUsdc) : '–'} sub="USDC in Tenor" />
+            <Stat label="Free margin" value={bal.data ? fmtToken(bal.data.freeUsdc) : '–'} sub="USDC in Antex" />
             <Stat label="EURC credit" value={bal.data ? fmtToken(bal.data.creditEurc) : '–'} sub="withdrawable" />
             <Stat label={role === 'business' ? 'Trades as hedger' : 'Quotes taken'} value={trades.data ? rows.length : '–'} sub={`${rows.filter((r) => r.trade.status === 1).length} open`} />
             <Stat label="Network" value={net.label} />

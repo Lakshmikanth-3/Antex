@@ -1,4 +1,4 @@
-# Tenor
+# Antex
 
 > Built with Arc Studio - money-powered apps in minutes
 
@@ -8,7 +8,7 @@ This is the **project memory** - what Arc Studio remembers about building this a
 
 ## What This App Does
 
-Tenor is a deliverable EUR/USD FX forward on Arc. A business (hedger) and an allowlisted dealer agree a rate for a future date from a signed EIP-712 quote, both post USDC margin, the contract marks against Chainlink EUR/USD and enforces margin calls, and at maturity USDC and EURC swap atomically (or the difference is cash-settled in USDC). Idle margin can optionally earn Circle USYC yield (testnet).
+Antex is a deliverable EUR/USD FX forward on Arc. A business (hedger) and an allowlisted dealer agree a rate for a future date from a signed EIP-712 quote, both post USDC margin, the contract marks against Chainlink EUR/USD and enforces margin calls, and at maturity USDC and EURC swap atomically (or the difference is cash-settled in USDC). Idle margin can optionally earn Circle USYC yield (testnet).
 
 Current targets: **Tenor v2 on Arc Mainnet (chain 5042)** at `0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212` and Tenor v2 on Arc Testnet at `0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee`. The v1 notes below are kept as history.
 
@@ -30,7 +30,7 @@ Current targets: **Tenor v2 on Arc Mainnet (chain 5042)** at `0x17e1835B6af8FaDB
 
 ## Tenor v1 (history: deployed on Arc Testnet, chain 5042002, no longer the app target)
 
-- Tenor: `0x6b25c5ba4b1ae7d00bcb15a27d3019d2df1f12d6` (tx `0x85b06a7e65cd88a92e5f545c04f13d9db8c55292037b9b4d408cbb1355087114`)
+- Antex: `0x6b25c5ba4b1ae7d00bcb15a27d3019d2df1f12d6` (tx `0x85b06a7e65cd88a92e5f545c04f13d9db8c55292037b9b4d408cbb1355087114`)
 - MockAggregator (EUR/USD, 8 dp, initial 1.1150): `0xe61921a28c3e96d4dca683f74c31045f9113d840` (tx `0x82557be2fad7782a524482aefc156f8c09058294b36647dac22495b3f7294db7`)
 - Owner of both and first allowlisted dealer: `0x43DDBD19381C8Ea8C1e4670d18DdB97c43fbEFDC`
 - EURC (testnet): `0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a`; rUsd 4%, rEur 2% (owner-set, v1 trust assumption)
@@ -48,12 +48,12 @@ Current targets: **Tenor v2 on Arc Mainnet (chain 5042)** at `0x17e1835B6af8FaDB
 
 ## Web app
 
-- `/proof` (Proof page, `src/components/Proof.tsx`, data in `src/hooks/proof.ts`) and My trades read Tenor events from one shared scanner (`src/lib/logScanner.ts`, used through `useActivity`): getLogs windows of 9,900 blocks, newest first, streamed into the UI, paced at about 2 requests a second (the public Arc RPC returns 429 above that), cached in localStorage per network + contract so a repeat visit reads only new blocks, then polled for new blocks only. Zero totals are shown as Loading until the scan completes. `FundFromAnyChain` is links only.
+- `/proof` (Proof page, `src/components/Proof.tsx`, data in `src/hooks/proof.ts`) and My trades read Antex events from one shared scanner (`src/lib/logScanner.ts`, used through `useActivity`): getLogs windows of 9,900 blocks, newest first, streamed into the UI, paced at about 2 requests a second (the public Arc RPC returns 429 above that), cached in localStorage per network + contract so a repeat visit reads only new blocks, then polled for new blocks only. Zero totals are shown as Loading until the scan completes. `FundFromAnyChain` is links only.
 - Wallet flow: `src/lib/steps.ts` plans steps (pure, tested by `bun run test`); `src/hooks/useTx.ts` runs them (simulate first, sequential on Arc (EIP-5792 batching is disabled on chains 5042002 and 5042 because smart-account batches revert there; it stays available on other chains), account guard, toast + query refresh). `WalletButton` picks wallets by EIP-6963. Approvals are reusable (5x per-trade cap or wallet balance).
 - Dashboards: `/business` (also `/` for the Business role) and `/dealer-desk` render `RoleDashboard` (`src/components/Dashboard.tsx`); step status comes from the pure `computeRail` in `src/lib/roles.ts`. The role is remembered in localStorage (`tenor.role`). The old Hedge page is `/hedge`; signing quotes stays at `/dealer`.
 - Pages (path routing, `src/App.tsx`): `/` Hedge, `/trades`, `/dealer`, `/quote?q=...` (signed dealer quote link), `/refusal`, `/admin` (testnet only).
 - Network is switchable (testnet or mainnet) in the header; addresses come from `VITE_*` env vars (see README). Tenor v2 is live on Arc Mainnet at 0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212 (block 29052574, owner and only dealer 0x825E…cE5B, yield vault off); production builds read `.env.production` (default network mainnet).
-- `src/lib/refusal.ts` runs the refusal scenarios as `eth_call` with state overrides. Storage slots are from `forge inspect Tenor storageLayout`; regenerate them if the contract layout changes.
+- `src/lib/refusal.ts` runs the refusal scenarios as `eth_call` with state overrides. Storage slots are from `forge inspect Antex storageLayout`; regenerate them if the contract layout changes.
 - The Arc RPC rejects `eth_getLogs` calls with a long topic0 list as "range too large". Filter by address only and decode client-side (`src/hooks/activity.ts`).
 - End-to-end run: `bun run scripts/e2e.ts` (throwaway keys in `/tmp/e2e/keys.json`); last report in `docs/e2e-report.md`.
 

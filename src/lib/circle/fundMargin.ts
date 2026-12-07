@@ -1,10 +1,10 @@
 /**
- * Fund Tenor margin from another chain: bridge the user's own USDC to their wallet on Arc
+ * Fund Antex margin from another chain: bridge the user's own USDC to their wallet on Arc
  * with Circle App Kit (CCTP v2 under the hood), using the browser wallet they are connected with.
  *
  * Flow: approve USDC on the source chain → burn on the source chain → Circle attestation →
  * mint on Arc. The USDC lands in the same address on Arc, ready for "Deposit margin".
- * Non-custodial: every transaction is signed in the user's wallet; Tenor never holds the funds in transit.
+ * Non-custodial: every transaction is signed in the user's wallet; Antex never holds the funds in transit.
  */
 // Types only at the top: the SDK itself is loaded on first use, so it stays out of the main bundle.
 import type { AppKit, BridgeChain, BridgeResult } from '@circle-fin/app-kit'

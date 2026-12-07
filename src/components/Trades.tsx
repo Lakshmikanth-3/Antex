@@ -89,7 +89,7 @@ function Account({ address }: { address: Address }) {
   const withdrawPlan = planWithdrawAll({ tenor: tenor as Address, freeUsdc: bal.data?.freeUsdc ?? 0n, eurcCredit: bal.data?.creditEurc ?? 0n })
   return (
     <Card>
-      <SectionTitle>Balances in Tenor</SectionTitle>
+      <SectionTitle>Balances in Antex</SectionTitle>
       <div className="grid grid-cols-2 gap-5">
         <Stat label="Free USDC" value={bal.data ? fmtToken(bal.data.freeUsdc) : '–'} sub="margin, payouts and vault" />
         <Stat label="EURC credit" value={bal.data ? fmtToken(bal.data.creditEurc) : '–'} sub="delivered, withdrawable" />

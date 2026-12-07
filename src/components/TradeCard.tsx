@@ -68,8 +68,8 @@ export function TradeCard({ row, me, params, logs }: { row: TradeRow; me: Addres
         id: 'approve',
         kind: 'approve',
         label: `Allow ${legSymbol} for delivery`,
-        reason: `Lets Tenor take up to ${fmtToken(amount)} ${legSymbol} from your wallet.`,
-        note: `${APPROVAL_NOTE} Tenor will be able to spend up to ${fmtToken(amount)} ${legSymbol}. You can revoke it any time in My trades.`,
+        reason: `Lets Antex take up to ${fmtToken(amount)} ${legSymbol} from your wallet.`,
+        note: `${APPROVAL_NOTE} Antex will be able to spend up to ${fmtToken(amount)} ${legSymbol}. You can revoke it any time in My trades.`,
         call: approveCall(legToken, tenor, amount),
       },
     ])

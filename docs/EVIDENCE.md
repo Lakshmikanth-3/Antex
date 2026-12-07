@@ -1,4 +1,4 @@
-# Tenor: on-chain evidence
+# Antex: on-chain evidence
 
 Every row links to the Arc explorer. Testnet = Arc Testnet (5042002). Mainnet rows are added after the mainnet deploy.
 
@@ -11,7 +11,7 @@ Every row links to the Arc explorer. Testnet = Arc Testnet (5042002). Mainnet ro
 | Tenor v2 (yield-bearing margin) | Testnet | [0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee](https://explorer.testnet.arc.io/address/0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee) | Arc Studio |
 | MockYieldVault (v2's first vault) | Testnet | [0xf724adeaa22f546b84e796c09734e36f13d9dd4b](https://explorer.testnet.arc.io/address/0xf724adeaa22f546b84e796c09734e36f13d9dd4b) | Arc Studio |
 | USYCYieldVault adapter (allowlisted by Circle) | Testnet | [0x3b636e4ce4d4991115cba54f57ec451702371179](https://explorer.testnet.arc.io/address/0x3b636e4ce4d4991115cba54f57ec451702371179) | Outside Studio (Claude), see note |
-| Tenor | **Mainnet** | _pending_ | Arc Studio bytecode |
+| Antex | **Mainnet** | _pending_ | Arc Studio bytecode |
 
 External contracts used: USDC `0x3600…0000`, EURC testnet `0x89B5…D72a` / mainnet `0xbEf5…21c1`, USYC Teller testnet `0x9fdF…105A`, Chainlink EUR/USD mainnet `0xDd5B…DE0D`.
 
@@ -42,7 +42,7 @@ External contracts used: USDC `0x3600…0000`, EURC testnet `0x89B5…D72a` / ma
 | Dealer withdraws | 0x61d2d1fd…123aed |
 | Hedger withdraws: remaining USYC redeemed to USDC | 0x21e76a21…008d81 |
 
-End state: Tenor holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
+End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 
 ## Tests
 
@@ -52,8 +52,8 @@ End state: Tenor holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 
 ## Findings worth knowing
 
-- The USYC Teller limits the adapter to **1 USDC subscribe and 1 USDC redeem per day** on testnet. Over the limit, Tenor's deposit simply stays plain USDC (fail-safe, tested).
-- The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Tenor and its users do not.
+- The USYC Teller limits the adapter to **1 USDC subscribe and 1 USDC redeem per day** on testnet. Over the limit, Antex's deposit simply stays plain USDC (fail-safe, tested).
+- The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Antex and its users do not.
 - USYC price at test time: 1.141868 USDC; yield 3.778% gross / 3.4% net (Hashnote portal).
 
 ## Note on what was built where

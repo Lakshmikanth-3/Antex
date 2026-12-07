@@ -186,8 +186,8 @@ export function QuotePage() {
               You post {fmtToken(im)} USDC, the dealer posts the same. It is returned at maturity apart from any variation.
               {bal.data
                 ? bal.data.freeUsdc >= im
-                  ? ' You already have enough margin in Tenor, so this is one step.'
-                  : ` Your margin in Tenor is ${fmtToken(bal.data.freeUsdc)} USDC, so ${fmtToken(im - bal.data.freeUsdc)} USDC will be added first.`
+                  ? ' You already have enough margin in Antex, so this is one step.'
+                  : ` Your margin in Antex is ${fmtToken(bal.data.freeUsdc)} USDC, so ${fmtToken(im - bal.data.freeUsdc)} USDC will be added first.`
                 : ''}
             </p>
             {isDealerWallet ? <p className="mb-3 text-sm text-warn">You are connected as the dealer. Open this link with the hedger wallet.</p> : null}

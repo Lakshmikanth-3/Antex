@@ -28,7 +28,7 @@ export function Permissions() {
     <div>
       <div className="label">Permissions you have given</div>
       <p className="mt-1 text-xs text-muted">
-        Tenor <AddressLink address={tenor} label={`${tenor.slice(0, 6)}…${tenor.slice(-4)}`} /> can spend, from your wallet:
+        Antex <AddressLink address={tenor} label={`${tenor.slice(0, 6)}…${tenor.slice(-4)}`} /> can spend, from your wallet:
       </p>
       <ul className="mt-2 space-y-1.5 text-sm">
         {rows.map((r) => (

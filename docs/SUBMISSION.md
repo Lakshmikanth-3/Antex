@@ -1,13 +1,13 @@
 # DoraHacks submission: Arc Microgrants (Built with Arc Studio)
 
 ## Project name
-Tenor
+Antex
 
 ## One-liner
 Lock a EUR/USD rate today, settle USDC and EURC in one transaction on the date you chose, while your margin earns Circle USYC yield.
 
 ## Short description (what it does + how Arc Studio was used)
-Small businesses that earn in one currency and pay in another can't easily lock an exchange rate; banks want credit lines and large minimums. Tenor is a deliverable FX forward on Arc:
+Small businesses that earn in one currency and pay in another can't easily lock an exchange rate; banks want credit lines and large minimums. Antex is a deliverable FX forward on Arc:
 
 - A hedger and an allowlisted dealer agree a USDC↔EURC rate for a future date with an EIP-712 signed quote, priced by covered interest parity around the Chainlink EUR/USD feed.
 - Both sides post USDC margin. Anyone can mark the trade; a side that falls below maintenance gets a margin call and a cure window, and is closed out if it doesn't top up.
@@ -32,7 +32,7 @@ Arc Studio built the contracts (Foundry, 132+ tests including fuzz and invariant
 - Chainlink EUR/USD and Circle USYC are live on Arc.
 
 ## How it differs
-Circle StableFX settles spot USDC↔EURC within at most one day. Tenor extends the same both-or-neither delivery to a fixed rate on a future date, adding margin, margin calls and default handling.
+Circle StableFX settles spot USDC↔EURC within at most one day. Antex extends the same both-or-neither delivery to a fixed rate on a future date, adding margin, margin calls and default handling.
 
 ## Honest limits (v1)
 Reference interest rates are owner-set within bounds; notional is capped (50 USDC); single allowlisted dealer; not audited by a third party; no legal ISDA agreement. USYC is permissioned (non-US, eligibility, daily Teller limits), so yield-bearing margin is shown on testnet.
@@ -51,4 +51,4 @@ Netting across trades and counterparties; keeper tips; multi-dealer RFQ; dealers
 5. **3:15–3:45 Refusal room.** Run all: 8 attacks refused by name.
 6. **3:45–4:15 USYC yield.** Margin goes into real USYC via the Circle-allowlisted adapter; opening a trade pulls only the locked part out.
 7. **4:15–4:50 Mainnet.** Show the mainnet contract and the mainnet USDC transaction on explorer.arc.io.
-8. **4:50–5:00 Close.** "Tenor: lock your rate, settle both currencies at once."
+8. **4:50–5:00 Close.** "Antex: lock your rate, settle both currencies at once."

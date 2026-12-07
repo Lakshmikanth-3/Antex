@@ -26,7 +26,7 @@ export function Banners() {
       {!net.tenor ? (
         <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warn/30 bg-warn/5 px-4 py-3">
           <div className="text-sm text-ink-2">
-            <span className="font-semibold text-ink">Tenor is not deployed on {net.label} yet – switch to Testnet to try it</span>
+            <span className="font-semibold text-ink">Antex is not deployed on {net.label} yet – switch to Testnet to try it</span>
           </div>
           {net.isMainnet ? (
             <Button onClick={() => setKey('testnet')}>Switch to Testnet</Button>

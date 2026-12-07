@@ -55,9 +55,9 @@ export function RiskPanel() {
 
   return (
     <Card className="mt-6 space-y-5">
-      <SectionTitle hint={isOwner ? <Badge tone="good">You own Tenor</Badge> : <Badge tone="warn">Owner only</Badge>}>Risk parameters</SectionTitle>
+      <SectionTitle hint={isOwner ? <Badge tone="good">You own Antex</Badge> : <Badge tone="warn">Owner only</Badge>}>Risk parameters</SectionTitle>
       {!isOwner ? (
-        <Notice tone="warn" title="Only the Tenor owner can change these">
+        <Notice tone="warn" title="Only the Antex owner can change these">
           Connect the owner wallet (<AddressLink address={p.owner} />). Values below are read live from the contract.
         </Notice>
       ) : null}

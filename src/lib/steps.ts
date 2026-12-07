@@ -18,7 +18,7 @@ export interface Step {
   /** Extra line shown before the popup (used for approvals). */
   note?: string
   /**
-   * For simulating this step before earlier steps have run (atomic batches): the plain USDC balance the account will hold in Tenor
+   * For simulating this step before earlier steps have run (atomic batches): the plain USDC balance the account will hold in Antex
    * once the earlier deposit lands. Lets the final call be checked without opening the wallet.
    */
   assume?: { plainUsdc: bigint }
@@ -46,8 +46,8 @@ function approveStep(p: { token: Address; spender: Address; symbol: string; need
     id: `approve-${p.symbol}`,
     kind: 'approve',
     label: `Allow ${p.symbol}`,
-    reason: `Lets Tenor take up to ${fmtToken(amount)} ${p.symbol} from your wallet. ${APPROVAL_NOTE}`,
-    note: `${APPROVAL_NOTE} Tenor will be able to spend up to ${fmtToken(amount)} ${p.symbol}. You can revoke it any time in My trades.`,
+    reason: `Lets Antex take up to ${fmtToken(amount)} ${p.symbol} from your wallet. ${APPROVAL_NOTE}`,
+    note: `${APPROVAL_NOTE} Antex will be able to spend up to ${fmtToken(amount)} ${p.symbol}. You can revoke it any time in My trades.`,
     call: approveCall(p.token, p.spender, amount),
   }
 }
