@@ -11,7 +11,7 @@ import { ScanProgress, Skeleton } from './ScanProgress'
 import { vaultLabel } from './YieldPanel'
 
 const STUDIO_URL = 'https://studio.arc.io/app/e5ec61eb-5f78-47d8-8423-d315eba31d29'
-const REPO_URL = 'https://github.com/Lakshmikanth-3/Tenor'
+const REPO_URL = 'https://github.com/Lakshmikanth-3/Antex'
 
 /** Contract rates are annual, scaled by 1e18 (0.04e18 = 4%). */
 const pct = (v: bigint) => `${(Number(v) / 1e16).toFixed(2)}%`

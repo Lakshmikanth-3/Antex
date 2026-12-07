@@ -1,8 +1,8 @@
 # Antex
 
-> **Antex** was previously called **Tenor**. The deployed smart contracts keep their on-chain name `Tenor` (contracts cannot be renamed after deployment), and the GitHub repository is still at `Lakshmikanth-3/Tenor`.
+> **Antex** was previously called **Tenor**. The deployed smart contracts keep their on-chain name `Tenor` (contracts cannot be renamed after deployment). The GitHub repository moved from `Lakshmikanth-3/Tenor` to `Lakshmikanth-3/Antex` (old links redirect).
 
-[![CI](https://github.com/Lakshmikanth-3/Tenor/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshmikanth-3/Tenor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/Lakshmikanth-3/Antex/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshmikanth-3/Antex/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Lock your EUR/USD rate today. Settle USDC and EURC in one transaction on the date you chose.**
 

@@ -17,7 +17,7 @@ Out of scope: third-party contracts (USDC, EURC, USYC, Chainlink feeds), the Arc
 
 ## Reporting a vulnerability
 
-Please report privately through GitHub: **Security → Report a vulnerability** on this repository ([private advisory form](https://github.com/Lakshmikanth-3/Tenor/security/advisories/new)). Do not open a public issue.
+Please report privately through GitHub: **Security → Report a vulnerability** on this repository ([private advisory form](https://github.com/Lakshmikanth-3/Antex/security/advisories/new)). Do not open a public issue.
 
 Include the affected contract or file, steps to reproduce, and the impact. You will get an acknowledgement within 72 hours. Please give us a reasonable time to fix the issue before disclosing it.
 
