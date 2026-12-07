@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useNet } from '@/hooks/network'
-import { useYield } from '@/hooks/data'
+import { useParams, useYield } from '@/hooks/data'
 import { PROOF_EVENTS, useBlockTimes, useProofChain, useProofData, type ProofEvent } from '@/hooks/proof'
 import { fmtDateTime, fmtToken } from '@/lib/math'
 import { SCENARIOS } from '@/lib/refusal'
@@ -13,10 +13,14 @@ import { vaultLabel } from './YieldPanel'
 const STUDIO_URL = 'https://studio.arc.io/app/e5ec61eb-5f78-47d8-8423-d315eba31d29'
 const REPO_URL = 'https://github.com/Lakshmikanth-3/Tenor'
 
+/** Contract rates are annual, scaled by 1e18 (0.04e18 = 4%). */
+const pct = (v: bigint) => `${(Number(v) / 1e16).toFixed(2)}%`
+
 export function Proof() {
   const { net } = useNet()
   const chain = useProofChain()
   const yieldInfo = useYield()
+  const params = useParams()
   const [filter, setFilter] = useState<Set<ProofEvent>>(new Set())
   const eurc = chain.data?.eurc ?? net.eurc
   const { activity, rows, counts, totals, total } = useProofData(filter, net.usdc, eurc)
@@ -86,6 +90,23 @@ export function Proof() {
               ))}
           </ul>
         </Card>
+
+        {net.tenor ? (
+          <Card>
+            <SectionTitle hint="Set by the owner, read live from the contract">Trust settings</SectionTitle>
+            <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+              <Stat label="USD reference rate" value={params.data ? pct(params.data.rUsd) : <Skeleton className="w-16" />} sub="allowed 0% to 50% a year" />
+              <Stat label="EUR reference rate" value={params.data ? pct(params.data.rEur) : <Skeleton className="w-16" />} sub="allowed 0% to 50% a year" />
+              <Stat label="Quote band" value={params.data ? `±${(Number(params.data.bandBps) / 100).toFixed(2)}%` : <Skeleton className="w-16" />} sub="around the parity forward, max ±5%" />
+              <Stat label="Per-trade cap" value={params.data ? `${fmtToken(params.data.maxNotionalUsd6)} USDC` : <Skeleton className="w-16" />} sub="maximum notional" />
+            </div>
+            {params.data ? (
+              <p className="mt-4 text-sm text-muted">
+                Owner: <AddressLink address={params.data.owner} label={params.data.owner} />. The owner can change these settings and the dealer allowlist, but cannot move user funds.
+              </p>
+            ) : null}
+          </Card>
+        ) : null}
 
         {net.tenor ? (
           <>

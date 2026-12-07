@@ -1,4 +1,4 @@
-# [App Name]
+# Tenor
 
 > Built with Arc Studio - money-powered apps in minutes
 
@@ -8,7 +8,9 @@ This is the **project memory** - what Arc Studio remembers about building this a
 
 ## What This App Does
 
-[Brief description of what the app does and its primary use case]
+Tenor is a deliverable EUR/USD FX forward on Arc. A business (hedger) and an allowlisted dealer agree a rate for a future date from a signed EIP-712 quote, both post USDC margin, the contract marks against Chainlink EUR/USD and enforces margin calls, and at maturity USDC and EURC swap atomically (or the difference is cash-settled in USDC). Idle margin can optionally earn Circle USYC yield (testnet).
+
+Current targets: **Tenor v2 on Arc Mainnet (chain 5042)** at `0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212` and Tenor v2 on Arc Testnet at `0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee`. The v1 notes below are kept as history.
 
 ## Tech Stack
 
@@ -16,8 +18,8 @@ This is the **project memory** - what Arc Studio remembers about building this a
 - Web3: wagmi v2, viem v2, ConnectKit
 - Contracts: Solidity 0.8.28 + Foundry. Sources in `contracts/`, unit tests in `contracts/test/*.t.sol`. Build with `bun run contracts:build` (`forge build`), test with `bun run contracts:test` (`forge test`).
 - Wallet: injected (MetaMask, etc.)
-- Chain: Arc Testnet (Chain ID: 5042002, imported from `viem/chains`)
-- Token: USDC (6 decimals) (Address: 0x3600000000000000000000000000000000000000, Chain: Arc Testnet)
+- Chains: Arc Mainnet (5042, default in production) and Arc Testnet (5042002), switchable in the header
+- Tokens: USDC (6 decimals, `0x3600000000000000000000000000000000000000`), EURC, USYC (testnet yield)
 - Toasts: Sonner
 
 ## Key Files
@@ -26,7 +28,7 @@ This is the **project memory** - what Arc Studio remembers about building this a
 - `src/components/` - UI components
 - `src/config.ts` - wagmi config (chains, connectors, transports)
 
-## Tenor (deployed on Arc Testnet, chain 5042002)
+## Tenor v1 (history: deployed on Arc Testnet, chain 5042002, no longer the app target)
 
 - Tenor: `0x6b25c5ba4b1ae7d00bcb15a27d3019d2df1f12d6` (tx `0x85b06a7e65cd88a92e5f545c04f13d9db8c55292037b9b4d408cbb1355087114`)
 - MockAggregator (EUR/USD, 8 dp, initial 1.1150): `0xe61921a28c3e96d4dca683f74c31045f9113d840` (tx `0x82557be2fad7782a524482aefc156f8c09058294b36647dac22495b3f7294db7`)

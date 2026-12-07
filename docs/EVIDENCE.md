@@ -46,7 +46,7 @@ End state: Tenor holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 
 ## Tests
 
-- Studio: 132 Foundry tests for v1 (unit, fuzz, invariant), then the v2 yield suites (Yield, YieldFailure, YieldInvariant, YieldOwner, YieldTrade). Two audit passes, Slither with no High findings.
+- Total today: **245 Foundry tests passing** across 17 suites (`forge test --summary`, run 2026-12-07). History: Studio wrote 132 tests for v1 (unit, fuzz, invariant), then the v2 yield suites (Yield, YieldFailure, YieldInvariant, YieldOwner, YieldTrade). Two automated review passes in Arc Studio and Slither, no High findings. No third-party audit.
 - Adapter: 17/17 local end-to-end checks against the real Tenor v2 code and a Teller mock that enforces caller/receiver allowlisting ([test/e2e.mjs](../usyc-adapter/test/e2e.mjs)).
 - Refusal room: 8 attacks rejected with named errors (StalePrice, OffMarketRate, NonceUsed, BadSignature, QuoteExpired, MarginLocked, AlreadySettled, NotMatured), plus one valid control.
 

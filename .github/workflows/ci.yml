@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  app:
+    name: Lint, typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install
+      - run: bun run check
+      - run: bun run test
+      - run: bun run build
+
+  contracts:
+    name: Foundry tests and storage layout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install # provides @openzeppelin/contracts via node_modules
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.7.1
+      - name: forge test
+        run: forge test --summary
+      - name: Storage layout unchanged (Refusal room depends on it)
+        run: |
+          forge inspect Tenor storageLayout --json > /tmp/layout.json
+          bun scripts/check-storage-layout.ts /tmp/layout.json contracts/storage-layout.Tenor.json

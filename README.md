@@ -1,5 +1,7 @@
 # Tenor
 
+[![CI](https://github.com/Lakshmikanth-3/Tenor/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshmikanth-3/Tenor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Lock your EUR/USD rate today. Settle USDC and EURC in one transaction on the date you chose.**
 
 A small business that earns dollars but pays costs in euros (or the other way round) has no simple way to lock an exchange rate: banks want credit lines and large minimums. Tenor is a deliverable FX forward on Arc. A business and a dealer agree a rate for a future date, both post USDC margin, the contract enforces margin calls, and at maturity USDC and EURC swap atomically: both legs or neither. Idle margin can earn yield in Circle USYC while the hedge is open.
@@ -77,8 +79,8 @@ All eight Refusal room attacks were also run against the mainnet contract and re
 
 ### Tests and attacks
 
-- **245 Foundry tests passing** (unit, fuzz and invariant): solvency (all balances equal tokens held), variation margin is zero-sum, delivery moves exact amounts, owner can never move user funds, yield vault failure can never block settlement.
-- Two audit passes and Slither inside Arc Studio, no High findings.
+- **245 Foundry tests passing** across 17 suites (unit, fuzz and invariant; reproduce with `forge test --summary`, last run 2026-12-07): solvency (all balances equal tokens held), variation margin is zero-sum, delivery moves exact amounts, owner can never move user funds, yield vault failure can never block settlement.
+- Two automated review passes and Slither inside Arc Studio, no High findings. **No third-party audit.**
 - **Refusal room**: eight attacks run live against the deployed contract and refused by name: `StalePrice`, `OffMarketRate`, `NonceUsed` (replayed quote), `BadSignature` (forged quote), `QuoteExpired`, `MarginLocked`, `AlreadySettled`, `NotMatured`, plus one valid control that passes.
 - USYC adapter: 17/17 local end-to-end checks against the real Tenor v2 code.
 - **Proof page** in the app: the contracts with explorer links, every Tenor event since deployment (filterable, newest first), live totals (trades, notional, delivered amounts, margin held in USYC), all read from the chain in your browser. It also works on mainnet and shows a notice until Tenor is deployed there.
@@ -236,3 +238,11 @@ The public values above are committed in `.env.production`, which the production
 ## Tech stack
 
 React, Vite, TypeScript, Tailwind CSS, wagmi, viem, ConnectKit · Solidity 0.8.28, Foundry, OpenZeppelin.
+
+## Security
+
+Unaudited by any third party and capped at 50 USDC per trade. See [SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## License
+
+[MIT](LICENSE)
