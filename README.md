@@ -90,6 +90,7 @@ All eight Refusal room attacks were also run against the mainnet contract and re
 - **Fewer wallet popups**: one button per goal (Lock rate, Fund my leg, Withdraw everything) with a step tracker. Permissions are asked only when the allowance is too low, and for a reusable amount (five times the per-trade cap, or your wallet balance if lower); My trades shows who can spend how much and a Revoke link. On Arc every step is confirmed separately: batched smart-account transactions revert there, so batching is switched off on Arc testnet and mainnet. Every call is simulated first, so one that would fail never opens the wallet.
 - **Wallet choice**: wallets are picked by EIP-6963 with MetaMask recommended, so another installed wallet cannot intercept requests.
 - **Fund from any chain (Circle App Kit, CCTP v2)**: every margin deposit panel and the fund-leg step can bridge the user's own USDC from Ethereum, Base, Arbitrum, OP Mainnet, Polygon or Avalanche (Sepolia/Fuji testnets on Arc Testnet) to the same wallet on Arc: approve and burn on the source chain, Circle attestation, mint on Arc, all signed in the user's wallet. Progress, explorer links, clear failure messages and resume after a pending attestation are shown in the panel. Code: [`src/lib/circle/fundMargin.ts`](src/lib/circle/fundMargin.ts) (bridge logic, unit-tested) and [`src/components/FundFromAnyChain.tsx`](src/components/FundFromAnyChain.tsx) (UI). The SDK is loaded only when a user starts a transfer.
+- **Circle Wallets for businesses without MetaMask (user-controlled)**: "No wallet? Use your email" in the wallet chooser. Circle emails a one-time code, the user sets a PIN in Circle's own window, and gets an Arc wallet (EOA, gas in USDC). Every Antex action (deposit, lock rate, fund leg, settle, withdraw) is approved with that PIN; Antex never sees the key. The server functions in [`api/circle/`](api/circle) hold the Circle API key and can only target the Antex, USDC and EURC contracts ([`src/lib/circle/policy.ts`](src/lib/circle/policy.ts), unit-tested). Browser side: [`src/lib/circle/userWallet.ts`](src/lib/circle/userWallet.ts). MetaMask stays the default; dealers sign quotes with a browser wallet.
 
 ---
 
@@ -236,6 +237,11 @@ All values are public addresses and block numbers.
 | `VITE_FEED_TESTNET` / `VITE_EURC_TESTNET` | Mock feed and EURC on testnet |
 | `VITE_TENOR_ADDRESS_MAINNET` / `VITE_DEPLOY_BLOCK_MAINNET` | Tenor v2 on Arc Mainnet (`0x17e1…4212`, block 29052574). The app shows a notice while empty |
 | `VITE_FEED_MAINNET` / `VITE_EURC_MAINNET` | Chainlink EUR/USD and EURC on mainnet |
+
+| `VITE_CIRCLE_APP_ID` | Circle Wallets App ID (public). Empty hides the email sign-in |
+| `CIRCLE_API_KEY` | **Secret, server only.** Circle API key for `api/circle/*`. Set it in the Vercel project settings, or `.env.local` for `bun run dev`; never commit it |
+
+**Circle Wallets setup:** in the Circle Developer Console create a user-controlled wallets app, enable **Email** authentication (OTP), copy its App ID into `VITE_CIRCLE_APP_ID` and a matching API key (TEST for Arc Testnet, LIVE for Arc Mainnet) into `CIRCLE_API_KEY`. `bun run dev` serves `/api/circle/*` locally; Vercel serves them as functions.
 
 The public values above are committed in `.env.production`, which the production build reads; values set in your host's project settings override it.
 

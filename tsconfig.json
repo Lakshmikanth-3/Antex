@@ -31,7 +31,7 @@
       ]
     }
   },
-  "include": ["src", "scripts"],
+  "include": ["src", "scripts", "api"],
   "exclude": ["scripts/compass-deploy.ts"]
 }
 

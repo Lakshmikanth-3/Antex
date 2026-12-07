@@ -10,6 +10,7 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 | R6 Separate dealer on mainnet | TODO (owner calls `setDealer(newDealer, true)`, then `setDealer(owner, false)`) |
 | R7 Owner behind a multisig | TODO (`transferOwnership(multisig)`, then `acceptOwnership()` from the multisig) |
 | R9 ≥10 mainnet trades, ≥3 wallets | TODO (1 so far) |
+| R2 Circle Wallets (user-controlled, email + PIN) | Built. TODO: Circle console app + keys, one real sign-up → deposit → withdraw on testnet |
 | R10 Letters of interest | TODO (0 so far; report honestly) |
 | R13 Test count | Done: 245 passing (`forge test --summary`) |
 | R14 Wording, R15 License, R16 Cleanup, R17 CI, R18 SECURITY.md | Done |
@@ -37,6 +38,7 @@ Name every Circle product aloud: USDC, EURC, CCTP v2 (via App Kit), USYC; planne
 | --- | --- | --- |
 | USDC | `contracts/Tenor.sol`: `depositMargin`, `topUp`, `withdraw`, `fundLeg`, `settle` | Margin, variation margin, USD delivery leg, gas on Arc |
 | EURC | `contracts/Tenor.sol`: `fundLeg`, `settle` | Euro delivery leg, swapped atomically with USDC |
+| Circle Wallets (user-controlled) | `api/circle/*.ts` (`createDeviceTokenForEmailLogin`, `createUserPinWithWallets`, `createUserTransactionContractExecutionChallenge`); `src/lib/circle/userWallet.ts` (`signInWithEmail`, `sendCircleCall`) | Email sign-in, PIN-protected Arc wallet, every Antex action approved with the PIN |
 | CCTP v2 via App Kit | `src/lib/circle/fundMargin.ts`: `fundMarginFromChain`, `resumeFunding`, `estimateFunding`; UI in `src/components/FundFromAnyChain.tsx` | Brings the user's USDC from another chain to Arc for margin |
 | USYC | `contracts/adapters/USYCYieldVault.sol`: `deposit`, `redeem`; `Tenor.sol`: `setYieldMode` | Free margin earns yield through Circle's Teller (testnet) |
 | Developer-controlled wallets, Smart Contract Platform | `scripts/self-deploy.ts`, `scripts/compass-deploy.ts` | Contract deployment from Arc Studio |

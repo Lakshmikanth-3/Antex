@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ConnectKitButton } from 'connectkit'
 import { useAccount, useConnect, useConnectors } from 'wagmi'
-import { Button } from './ui'
+import { useNet } from '@/hooks/network'
+import { circleWalletsEnabled, ensureWallet, signInWithEmail, signOutCircle, useCircleSession } from '@/lib/circle/userWallet'
+import { describeCircleError, isEmail } from '@/lib/circle/policy'
+import { shortAddr } from '@/lib/math'
+import { Button, inputClass } from './ui'
 
 const isMetaMask = (c: { id: string; name: string }) => c.id === 'io.metamask' || c.id === 'io.metamask.flask' || /^metamask/i.test(c.name)
 
@@ -11,7 +15,10 @@ const isMetaMask = (c: { id: string; name: string }) => c.id === 'io.metamask' |
  */
 export function WalletButton({ className }: { className?: string }) {
   const { isConnected } = useAccount()
+  const { net } = useNet()
+  const circle = useCircleSession()
   const [open, setOpen] = useState(false)
+  if (circle) return <CircleAccount onSetup={() => void ensureWallet(net.key)} />
   if (isConnected) return <ConnectKitButton showBalance={false} />
   return (
     <>
@@ -86,6 +93,7 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ul>
+        {circleWalletsEnabled ? <EmailSignIn onDone={onClose} /> : null}
         {message || error ? (
           <p className="mt-3 text-sm text-danger" role="alert">
             {message ?? 'Could not connect.'}
@@ -97,6 +105,85 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
           </Button>
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Signed in with a Circle wallet: shows the address, or a button to set up the wallet on this network. */
+function CircleAccount({ onSetup }: { onSetup: () => void }) {
+  const { net } = useNet()
+  const circle = useCircleSession()
+  if (!circle) return null
+  const here = circle.address && circle.network === net.key
+  return (
+    <div className="flex items-center gap-2">
+      {here ? (
+        <span className="num rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink" title={`Circle Wallet for ${circle.email}`}>
+          {shortAddr(circle.address!)} <span className="font-normal text-muted">· Circle</span>
+        </span>
+      ) : (
+        <Button variant="primary" onClick={onSetup}>
+          Set up wallet on {net.label}
+        </Button>
+      )}
+      <Button variant="ghost" onClick={signOutCircle}>
+        Sign out
+      </Button>
+    </div>
+  )
+}
+
+/** No browser wallet needed: email one-time code, then a PIN, in Circle's own window. */
+function EmailSignIn({ onDone }: { onDone: () => void }) {
+  const { net } = useNet()
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+  const submit = async () => {
+    if (!isEmail(email)) return setError('Enter a valid email address.')
+    setBusy(true)
+    setError(undefined)
+    try {
+      await signInWithEmail(email, net.key)
+      onDone()
+    } catch (e) {
+      const d = describeCircleError(e)
+      if (!d.cancelled) setError(d.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <div className="font-semibold text-ink">No wallet? Use your email</div>
+      <p className="mt-1 text-sm text-muted">
+        Circle creates a wallet for you on {net.label}. You confirm each transaction with a PIN only you know; Antex never holds your keys.
+      </p>
+      <form
+        className="mt-3 flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault()
+          void submit()
+        }}
+      >
+        <input
+          type="email"
+          autoComplete="email"
+          className={inputClass}
+          placeholder="you@business.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-label="Email address"
+        />
+        <Button variant="secondary" type="submit" loading={busy}>
+          Continue
+        </Button>
+      </form>
+      {error ? (
+        <p className="mt-2 text-sm text-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }

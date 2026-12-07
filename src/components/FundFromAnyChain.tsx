@@ -17,7 +17,7 @@ import {
   type BridgeStage,
   type SourceChain,
 } from '@/lib/circle/fundMargin'
-import { Button, Card, Field, Notice, inputClass } from './ui'
+import { Button, Card, CopyButton, Field, Notice, inputClass } from './ui'
 
 const LINKS = [
   { href: 'https://developers.circle.com/cctp', label: 'About CCTP' },
@@ -40,7 +40,8 @@ const STAGES: { key: Exclude<BridgeStage, 'done'>; label: string }[] = [
  */
 export function FundFromAnyChain({ className }: { className?: string }) {
   const { net } = useNet()
-  const { address } = useWallet()
+  const { address, kind } = useWallet()
+  const circleWallet = kind === 'circle'
   const { connector } = useAccount()
   const bal = useBalances(address)
   const qc = useQueryClient()
@@ -107,9 +108,13 @@ export function FundFromAnyChain({ className }: { className?: string }) {
             Have USDC on another chain? Bridge it to your wallet on {net.label} with Circle CCTP, signed in your own wallet.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button variant="primary" onClick={() => setOpen((o) => !o)} disabled={!address} aria-expanded={open}>
-              {open ? 'Hide bridge' : 'Bridge USDC to Arc'}
-            </Button>
+            {circleWallet && address ? (
+              <CopyButton text={address} label="Copy my Arc address" />
+            ) : (
+              <Button variant="primary" onClick={() => setOpen((o) => !o)} disabled={!address} aria-expanded={open}>
+                {open ? 'Hide bridge' : 'Bridge USDC to Arc'}
+              </Button>
+            )}
             {LINKS.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 {l.label}
@@ -136,7 +141,13 @@ export function FundFromAnyChain({ className }: { className?: string }) {
         </dl>
       </div>
 
-      {open && address ? (
+      {circleWallet && address ? (
+        <p className="mt-3 text-sm text-muted">
+          Your Circle Wallet address on {net.label} is <span className="num break-all text-ink">{address}</span>. Send USDC to it on Arc (for example from an exchange or another wallet).
+        </p>
+      ) : null}
+
+      {open && address && !circleWallet ? (
         <div className="mt-4 space-y-4 border-t border-line pt-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="From chain">

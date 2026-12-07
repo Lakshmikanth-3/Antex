@@ -1,6 +1,6 @@
 import { Check, Circle, Loader2, TriangleAlert } from 'lucide-react'
 import { clsx } from 'clsx'
-import { useAccount } from 'wagmi'
+import { useWallet } from '@/hooks/network'
 import type { TrackedStep, TxState } from '@/hooks/useTx'
 import { popupCount } from '@/lib/steps'
 import { shortAddr } from '@/lib/math'
@@ -12,7 +12,7 @@ const same = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toL
  * account that will sign (with a warning if the wallet moved to another account mid-flow).
  */
 export function StepTracker({ steps, state, atomic }: { steps: TrackedStep[]; state: TxState; atomic: boolean }) {
-  const { address } = useAccount()
+  const { address } = useWallet()
   const running = state.steps !== undefined && state.phase !== 'idle'
   const shown = running && state.steps ? state.steps : steps
   const note = shown.find((s) => s.note)?.note
