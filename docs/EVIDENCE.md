@@ -56,6 +56,16 @@ End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 - The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Antex and its users do not.
 - USYC price at test time: 1.141868 USDC; yield 3.778% gross / 3.4% net (Hashnote portal).
 
+## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
+
+1 USDC bridged from Ethereum Sepolia to the same wallet on Arc Testnet (`0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`) through the app's Fund from any chain panel with MetaMask. Circle's attestation completed (source domain 0 → destination domain 26). The SDK's own mint step failed because the wallet had not yet allowed this site on Arc Testnet; the app then finished the transfer itself with Circle's attestation (`receiveMessage` on Arc's MessageTransmitterV2), which is now built into the panel as **Finish transfer**.
+
+| What happened | Tx |
+| --- | --- |
+| Approve USDC on Sepolia | [0x6fbc667e…8b36](https://sepolia.etherscan.io/tx/0x6fbc667e12c0a31df7d120f893d42d5d32065ca4b11c9eb8cdbca0de9aac8b36) |
+| Burn 1 USDC on Sepolia (CCTP v2 depositForBurn) | [0x80a407ec…2264](https://sepolia.etherscan.io/tx/0x80a407ec4ae295e03f0a01c99928d3b04fb333d19db97616fba67562bee32264) |
+| Mint 1 USDC on Arc Testnet (receiveMessage) | [0xe982833a…070f](https://explorer.testnet.arc.io/tx/0xe982833adc381c8e15a3ae4a110f8ea1b53b39fcd3c33856f02e85be671b070f) |
+
 ## Circle Wallets (user-controlled), Arc Testnet: 2026-12-08
 
 A business with no browser wallet signs in with a Circle user-controlled wallet (PIN set in Circle's window), funds it from the Circle faucet, and uses Antex. Each transaction below was approved with the user's PIN; the server only created the Circle challenge.

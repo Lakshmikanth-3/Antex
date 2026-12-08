@@ -6,7 +6,7 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 
 | Item | Status |
 | --- | --- |
-| R1 Fund from any chain (App Kit, CCTP v2) | Built. TODO: one real transfer, tx hashes in `docs/EVIDENCE.md` |
+| R1 Fund from any chain (App Kit, CCTP v2) | Done on testnet: Sepolia → Arc, approve/burn/mint (see EVIDENCE.md) |
 | R6 Separate dealer on mainnet | TODO (owner calls `setDealer(newDealer, true)`, then `setDealer(owner, false)`) |
 | R7 Owner behind a multisig | TODO (`transferOwnership(multisig)`, then `acceptOwnership()` from the multisig) |
 | R9 ≥10 mainnet trades, ≥3 wallets | TODO (1 so far) |

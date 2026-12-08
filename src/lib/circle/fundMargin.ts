@@ -8,26 +8,28 @@
  */
 // Types only at the top: the SDK itself is loaded on first use, so it stays out of the main bundle.
 import type { AppKit, BridgeChain, BridgeResult } from '@circle-fin/app-kit'
-import type { EIP1193Provider } from 'viem'
+import { createWalletClient, custom, numberToHex, type EIP1193Provider, type Hex } from 'viem'
+import { arc, arcTestnet } from 'viem/chains'
 
-export type SourceChain = { id: `${BridgeChain}`; label: string; chainId: number }
+/** `domain` is the chain's CCTP domain id, used to look up the attestation of a burn. */
+export type SourceChain = { id: `${BridgeChain}`; label: string; chainId: number; domain: number }
 
 /** Source chains offered in the UI: CCTP v2 chains with deep USDC liquidity. */
 export const SOURCE_CHAINS: Record<'mainnet' | 'testnet', SourceChain[]> = {
   mainnet: [
-    { id: 'Ethereum', label: 'Ethereum', chainId: 1 },
-    { id: 'Base', label: 'Base', chainId: 8453 },
-    { id: 'Arbitrum', label: 'Arbitrum', chainId: 42161 },
-    { id: 'Optimism', label: 'OP Mainnet', chainId: 10 },
-    { id: 'Polygon', label: 'Polygon PoS', chainId: 137 },
-    { id: 'Avalanche', label: 'Avalanche', chainId: 43114 },
+    { id: 'Ethereum', label: 'Ethereum', chainId: 1, domain: 0 },
+    { id: 'Base', label: 'Base', chainId: 8453, domain: 6 },
+    { id: 'Arbitrum', label: 'Arbitrum', chainId: 42161, domain: 3 },
+    { id: 'Optimism', label: 'OP Mainnet', chainId: 10, domain: 2 },
+    { id: 'Polygon', label: 'Polygon PoS', chainId: 137, domain: 7 },
+    { id: 'Avalanche', label: 'Avalanche', chainId: 43114, domain: 1 },
   ],
   testnet: [
-    { id: 'Ethereum_Sepolia', label: 'Ethereum Sepolia', chainId: 11155111 },
-    { id: 'Base_Sepolia', label: 'Base Sepolia', chainId: 84532 },
-    { id: 'Arbitrum_Sepolia', label: 'Arbitrum Sepolia', chainId: 421614 },
-    { id: 'Optimism_Sepolia', label: 'OP Sepolia', chainId: 11155420 },
-    { id: 'Avalanche_Fuji', label: 'Avalanche Fuji', chainId: 43113 },
+    { id: 'Ethereum_Sepolia', label: 'Ethereum Sepolia', chainId: 11155111, domain: 0 },
+    { id: 'Base_Sepolia', label: 'Base Sepolia', chainId: 84532, domain: 6 },
+    { id: 'Arbitrum_Sepolia', label: 'Arbitrum Sepolia', chainId: 421614, domain: 3 },
+    { id: 'Optimism_Sepolia', label: 'OP Sepolia', chainId: 11155420, domain: 2 },
+    { id: 'Avalanche_Fuji', label: 'Avalanche Fuji', chainId: 43113, domain: 1 },
   ],
 }
 
@@ -56,7 +58,10 @@ export function validateAmount(amount: string, sourceBalance?: number): string |
 
 /** Turns SDK and wallet errors into a message a business user can act on. */
 export function describeBridgeError(err: unknown): { message: string; retryable: boolean } {
-  const text = (err instanceof Error ? err.message : String(err)).toLowerCase()
+  // viem errors carry the call arguments in `message` (which can contain words like "attestation"): prefer `shortMessage`.
+  const short = (err as { shortMessage?: string } | null)?.shortMessage
+  const raw = short ?? (err instanceof Error ? err.message : String(err))
+  const text = raw.toLowerCase()
   const code = (err as { code?: number } | null)?.code
   const retryable = (err as { retryable?: boolean } | null)?.retryable === true
   if (code === 4001 || text.includes('user rejected') || text.includes('user denied'))
@@ -69,7 +74,7 @@ export function describeBridgeError(err: unknown): { message: string; retryable:
     return { message: 'The burn went through and Circle is still attesting it. Retry in a minute to finish the mint on Arc.', retryable: true }
   if (text.includes('chain') && (text.includes('mismatch') || text.includes('switch') || text.includes('unsupported')))
     return { message: 'Your wallet is on a different network. Approve the network switch in your wallet and try again.', retryable }
-  return { message: err instanceof Error ? err.message : 'The transfer failed.', retryable }
+  return { message: raw || 'The transfer failed.', retryable }
 }
 
 export type FundParams = {
@@ -94,6 +99,80 @@ function getKit() {
     return kit
   })
   return kitPromise
+}
+
+/**
+ * Switches the wallet to Arc, adding the network first only if the wallet does not know it (error 4902).
+ * Circle's adapter switches but never adds the network, so a wallet that has not seen Arc fails the mint.
+ */
+export async function switchToArc(provider: EIP1193Provider, isMainnet: boolean) {
+  const c = isMainnet ? arc : arcTestnet
+  const chainId = numberToHex(c.id)
+  try {
+    await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] })
+  } catch (e) {
+    if ((e as { code?: number }).code !== 4902 && !/unrecognized chain/i.test(String((e as Error).message))) throw e
+    await provider.request({
+      method: 'wallet_addEthereumChain',
+      params: [
+        {
+          chainId,
+          chainName: c.name,
+          nativeCurrency: c.nativeCurrency,
+          rpcUrls: [...c.rpcUrls.default.http],
+          blockExplorerUrls: c.blockExplorers ? [c.blockExplorers.default.url] : undefined,
+        },
+      ],
+    })
+  }
+}
+
+/** CCTP v2 MessageTransmitter on Arc (from @circle-fin/app-kit chain definitions). */
+const ARC_TRANSMITTER = { mainnet: '0x81D40F21F12A8F0E3252Bccb954D722d4c464B64', testnet: '0xE737e5cEBEEBa77EFE34D4aa090756590b1CE275' } as const
+const IRIS = { mainnet: 'https://iris-api.circle.com', testnet: 'https://iris-api-sandbox.circle.com' } as const
+const receiveMessageAbi = [
+  {
+    type: 'function',
+    name: 'receiveMessage',
+    stateMutability: 'nonpayable',
+    inputs: [
+      { name: 'message', type: 'bytes' },
+      { name: 'attestation', type: 'bytes' },
+    ],
+    outputs: [{ name: 'success', type: 'bool' }],
+  },
+] as const
+
+/**
+ * Finishes a transfer whose burn succeeded but whose mint did not: fetches Circle's attestation for the burn and
+ * calls receiveMessage on Arc from the user's wallet. Anyone may submit it; the USDC always goes to the original recipient.
+ */
+export async function mintPendingOnArc(p: { provider: EIP1193Provider; isMainnet: boolean; sourceDomain: number; burnTxHash: string }): Promise<Hex> {
+  const net = p.isMainnet ? 'mainnet' : 'testnet'
+  const res = await fetch(`${IRIS[net]}/v2/messages/${p.sourceDomain}?transactionHash=${p.burnTxHash}`)
+  const body = (await res.json().catch(() => ({}))) as { messages?: { status?: string; message?: Hex; attestation?: Hex }[] }
+  const m = body.messages?.[0]
+  if (!res.ok || !m || m.status !== 'complete' || !m.message || !m.attestation)
+    throw new Error('Circle is still attesting the burn. Retry in a minute to finish the mint on Arc.')
+  await switchToArc(p.provider, p.isMainnet)
+  const chain = p.isMainnet ? arc : arcTestnet
+  const wallet = createWalletClient({ chain, transport: custom(p.provider) })
+  const [account] = await wallet.requestAddresses()
+  return wallet.writeContract({
+    account,
+    chain,
+    address: ARC_TRANSMITTER[net],
+    abi: receiveMessageAbi,
+    functionName: 'receiveMessage',
+    args: [m.message, m.attestation],
+  })
+}
+
+/** The burn tx of a result whose mint is still pending, if any. */
+export const pendingBurn = (r: BridgeResult) => {
+  const burn = r.steps.find((s) => /burn/i.test(s.name) && s.state === 'success' && s.txHash)
+  const minted = r.steps.some((s) => /mint/i.test(s.name) && s.state === 'success')
+  return burn && !minted ? burn.txHash : undefined
 }
 
 async function adapterFor(provider: EIP1193Provider) {

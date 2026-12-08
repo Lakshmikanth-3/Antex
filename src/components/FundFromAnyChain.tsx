@@ -1,4 +1,16 @@
 import { useState } from 'react'
+
+/** A burned transfer survives a reload: the USDC is only waiting to be minted on Arc, which this page can finish. */
+type PendingMint = { burnTxHash: string; domain: number; isMainnet: boolean; amount: string; address: string }
+const PENDING_KEY = 'antex.pendingBridge'
+const loadPending = (): PendingMint | undefined => {
+  try {
+    return (JSON.parse(localStorage.getItem(PENDING_KEY) ?? 'null') as PendingMint | null) ?? undefined
+  } catch {
+    return undefined
+  }
+}
+const savePending = (p: PendingMint | undefined) => (p ? localStorage.setItem(PENDING_KEY, JSON.stringify(p)) : localStorage.removeItem(PENDING_KEY))
 import { Check, ExternalLink } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useAccount } from 'wagmi'
@@ -12,7 +24,8 @@ import {
   SOURCE_CHAINS,
   describeBridgeError,
   fundMarginFromChain,
-  resumeFunding,
+  mintPendingOnArc,
+  pendingBurn,
   validateAmount,
   type BridgeStage,
   type SourceChain,
@@ -39,7 +52,7 @@ const STAGES: { key: Exclude<BridgeStage, 'done'>; label: string }[] = [
  * then shows what the wallet holds on Arc, ready for a margin deposit.
  */
 export function FundFromAnyChain({ className }: { className?: string }) {
-  const { net } = useNet()
+  const { net, client } = useNet()
   const { address, kind } = useWallet()
   const circleWallet = kind === 'circle'
   const { connector } = useAccount()
@@ -56,32 +69,56 @@ export function FundFromAnyChain({ className }: { className?: string }) {
   const [hashes, setHashes] = useState<Partial<Record<BridgeStage, string>>>({})
   const [error, setError] = useState<{ message: string; retryable: boolean } | undefined>()
   const [result, setResult] = useState<BridgeResult | undefined>()
+  const [saved, setSaved] = useState<PendingMint | undefined>(loadPending)
+  const savedHere = saved && saved.isMainnet === net.isMainnet && saved.address.toLowerCase() === address?.toLowerCase() ? saved : undefined
 
   const amountError = amount ? validateAmount(amount) : undefined
   const onStage = (s: BridgeStage, txHash?: string) => {
     setStage(s)
     if (txHash) setHashes((h) => ({ ...h, [s]: txHash }))
+    if (s === 'burn' && txHash && address) {
+      const p = { burnTxHash: txHash, domain: sources.find((c) => c.id === source)?.domain ?? 0, isMainnet: net.isMainnet, amount, address }
+      savePending(p)
+      setSaved(p)
+    }
   }
 
   const run = async (resume: boolean) => {
     if (!connector) return
     setBusy(true)
     setError(undefined)
+    const domain = sources.find((c) => c.id === source)?.domain ?? 0
+    // After a successful burn the USDC only waits to be minted on Arc. Circle's attestation lets us finish it ourselves.
+    const finishMint = async (provider: EIP1193Provider, burnTxHash: string, sourceDomain = domain) => {
+      onStage('mint')
+      const hash = await mintPendingOnArc({ provider, isMainnet: net.isMainnet, sourceDomain, burnTxHash })
+      onStage('mint', hash)
+      await client.waitForTransactionReceipt({ hash })
+      onStage('done')
+      savePending(undefined)
+      setSaved(undefined)
+      await qc.invalidateQueries()
+    }
     try {
       const provider = (await connector.getProvider()) as EIP1193Provider
-      const r =
-        resume && result
-          ? await resumeFunding(result, provider, onStage)
-          : await fundMarginFromChain({ provider, source, isMainnet: net.isMainnet, amount, onStage })
+      const pending = resume && result ? pendingBurn(result) : undefined
+      if (pending) return await finishMint(provider, pending)
+      if (resume && savedHere) return await finishMint(provider, savedHere.burnTxHash, savedHere.domain)
+      const r = await fundMarginFromChain({ provider, source, isMainnet: net.isMainnet, amount, onStage })
       setResult(r)
-      if (r.state !== 'success') {
-        const failed = r.steps.find((s) => s.state === 'error')
-        setError(describeBridgeError(failed?.data ?? new Error(`${failed?.name ?? 'A step'} did not complete.`)))
-      } else {
-        await qc.invalidateQueries()
+      if (r.state === 'success') {
+        savePending(undefined)
+        setSaved(undefined)
+        return void (await qc.invalidateQueries())
       }
+      const burn = pendingBurn(r)
+      if (burn) return await finishMint(provider, burn)
+      const failed = r.steps.find((st) => st.state === 'error')
+      setError(describeBridgeError(failed?.error ?? new Error(failed?.errorMessage ?? `${failed?.name ?? 'A step'} did not complete.`)))
     } catch (e) {
-      setError(describeBridgeError(e))
+      const d = describeBridgeError(e)
+      // A burned transfer can always be finished later: offer Resume.
+      setError(result && pendingBurn(result) ? { ...d, retryable: true } : d)
     } finally {
       setBusy(false)
     }
@@ -140,6 +177,18 @@ export function FundFromAnyChain({ className }: { className?: string }) {
           </div>
         </dl>
       </div>
+
+      {savedHere && !busy && stage !== 'done' && !result ? (
+        <div className="mt-4 space-y-2">
+          <Notice tone="warn" title="A transfer is waiting to be finished">
+            {savedHere.amount} USDC left the source chain and is waiting to be minted to your wallet on {net.label}. Finish it with one transaction on Arc.
+          </Notice>
+          {error ? <p className="text-sm text-danger" role="alert">{error.message}</p> : null}
+          <Button variant="primary" onClick={() => run(true)}>
+            Finish transfer
+          </Button>
+        </div>
+      ) : null}
 
       {circleWallet && address ? (
         <p className="mt-3 text-sm text-muted">
@@ -226,7 +275,7 @@ export function FundFromAnyChain({ className }: { className?: string }) {
                 Bridge {amount || '0'} USDC from {sourceLabel}
               </Button>
             ) : null}
-            {error?.retryable && result ? (
+            {error && result && (error.retryable || !!pendingBurn(result)) ? (
               <Button variant="primary" loading={busy} onClick={() => run(true)}>
                 Resume transfer
               </Button>

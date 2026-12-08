@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ConnectKitButton } from 'connectkit'
 import { useAccount, useConnect, useConnectors } from 'wagmi'
 import { useNet } from '@/hooks/network'
@@ -25,7 +26,8 @@ export function WalletButton({ className }: { className?: string }) {
       <Button variant="primary" className={className} onClick={() => setOpen(true)}>
         Connect wallet
       </Button>
-      {open ? <WalletChooser onClose={() => setOpen(false)} /> : null}
+      {/* Portal: the header uses backdrop blur, which would clip a fixed overlay rendered inside it. */}
+      {open ? createPortal(<WalletChooser onClose={() => setOpen(false)} />, document.body) : null}
     </>
   )
 }
@@ -55,7 +57,14 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
       await connectAsync({ connector })
       onClose()
     } catch (e) {
-      setMessage(e instanceof Error && /rejected|denied/i.test(e.message) ? 'Connection cancelled in the wallet.' : 'Could not connect. Unlock the wallet and try again.')
+      const msg = e instanceof Error ? e.message : ''
+      setMessage(
+        /already pending|-32002/i.test(msg)
+          ? 'Your wallet already has a connection request waiting. Open the wallet extension from the browser toolbar and approve or reject it.'
+          : /rejected|denied/i.test(msg)
+            ? 'Connection cancelled in the wallet.'
+            : 'Could not connect. Unlock the wallet and try again.',
+      )
     }
   }
 
