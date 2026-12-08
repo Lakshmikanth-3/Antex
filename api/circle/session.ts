@@ -13,8 +13,10 @@ export async function POST(req: Request) {
   try {
     await c.createUser({ userId: b.userId })
   } catch (e) {
-    const status = (e as { response?: { status?: number } }).response?.status
-    if (status !== 409) return fail(e) // 409: user already exists, which is fine
+    // A returning user already exists, which is fine. Circle signals it with 409 or a 400 "already created" message.
+    const r = (e as { response?: { status?: number; data?: { message?: string } }; message?: string }).response
+    const text = `${r?.data?.message ?? ''} ${(e as { message?: string }).message ?? ''}`.toLowerCase()
+    if (r?.status !== 409 && !text.includes('already')) return fail(e)
   }
   try {
     const r = await c.createUserToken({ userId: b.userId })
