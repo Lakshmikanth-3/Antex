@@ -75,7 +75,7 @@ export function planDeposit(p: Base & { amount: bigint }): Plan {
     id: 'deposit',
     kind: 'deposit',
     label: `Deposit ${fmtToken(p.amount)} USDC`,
-    reason: `Adds ${fmtToken(p.amount)} USDC to your margin in Tenor.`,
+    reason: `Adds ${fmtToken(p.amount)} USDC to your margin in Antex.`,
     call: tenorCalls(p.tenor).depositMargin(p.amount),
   })
   return { steps }

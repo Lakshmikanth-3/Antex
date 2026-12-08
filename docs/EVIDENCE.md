@@ -56,6 +56,17 @@ End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 - The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Antex and its users do not.
 - USYC price at test time: 1.141868 USDC; yield 3.778% gross / 3.4% net (Hashnote portal).
 
+## Circle Wallets (user-controlled), Arc Testnet: 2026-12-08
+
+A business with no browser wallet signs in with a Circle user-controlled wallet (PIN set in Circle's window), funds it from the Circle faucet, and uses Antex. Each transaction below was approved with the user's PIN; the server only created the Circle challenge.
+
+| What happened | Tx |
+| --- | --- |
+| Circle Wallet `0xe711c17be3221cf2176196c6ac812f7edb8c73cd` (EOA on ARC-TESTNET) funded with 20 USDC from faucet.circle.com | [address](https://explorer.testnet.arc.io/address/0xe711c17be3221cf2176196c6ac812f7edb8c73cd) |
+| Allow USDC (approve Antex) | [0x0a89bed3…8e27fb](https://explorer.testnet.arc.io/tx/0x0a89bed361fb990a284ce6e2a23f060e83effd5e638c12199e78bb35518e27fb) |
+| Deposit 1 USDC margin | [0x24ad0e04…6602ea](https://explorer.testnet.arc.io/tx/0x24ad0e04f32cf70e938ba810f5d9ce060baf23c066122103db5ea3444b6602ea) |
+| Withdraw 1 USDC back to the Circle Wallet | [0xadb46128…ae3884](https://explorer.testnet.arc.io/tx/0xadb46128439ce3668672ba928f7719ba2f74abe385803e6312cf3fd91fae3884) |
+
 ## Note on what was built where
 
 Tenor v1, Tenor v2, the mock vaults, the tests and the web app were built in Arc Studio (project `e5ec61eb-5f78-47d8-8423-d315eba31d29`). The 100-line USYC adapter and its local test harness were written outside Studio with Claude on 2026-10-29, while Studio's daily usage limit was reached.

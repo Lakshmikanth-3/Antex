@@ -10,7 +10,7 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 | R6 Separate dealer on mainnet | TODO (owner calls `setDealer(newDealer, true)`, then `setDealer(owner, false)`) |
 | R7 Owner behind a multisig | TODO (`transferOwnership(multisig)`, then `acceptOwnership()` from the multisig) |
 | R9 ≥10 mainnet trades, ≥3 wallets | TODO (1 so far) |
-| R2 Circle Wallets (user-controlled, email + PIN) | Built. TODO: Circle console app + keys, one real sign-up → deposit → withdraw on testnet |
+| R2 Circle Wallets (user-controlled, PIN) | Done on testnet: sign-up, deposit, withdraw (see EVIDENCE.md). Mainnet needs a LIVE Circle key |
 | R10 Letters of interest | TODO (0 so far; report honestly) |
 | R13 Test count | Done: 245 passing (`forge test --summary`) |
 | R14 Wording, R15 License, R16 Cleanup, R17 CI, R18 SECURITY.md | Done |
