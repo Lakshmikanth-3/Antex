@@ -22,7 +22,7 @@ function Routes() {
     return (
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-8">
         <Empty title={`Nothing to show on ${net.label} yet`}>
-          Hedging, trades, quotes and the refusal room all read from the Tenor contract. Switch to Testnet to use them.
+          Hedging, trades, quotes and the refusal room all read from the Antex contract. Switch to Testnet to use them.
         </Empty>
       </div>
     )

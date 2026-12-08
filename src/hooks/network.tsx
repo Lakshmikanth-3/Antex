@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { createPublicClient, http, type PublicClient } from 'viem'
 import { useAccount } from 'wagmi'
+import { useCircleSession } from '@/lib/circle/userWallet'
 import { NETWORKS, defaultNetwork, type NetworkCfg, type NetworkKey } from '@/lib/networks'
 
 interface NetCtx {
@@ -42,10 +43,15 @@ export function useNet(): NetCtx {
 }
 
 /** Wallet state relative to the selected network. */
+/** The active wallet: a Circle wallet signed in for this network takes precedence over a browser wallet. */
 export function useWallet() {
   const { net } = useNet()
   const { address, chainId, isConnected } = useAccount()
+  const circle = useCircleSession()
+  if (circle?.address && circle.network === net.key)
+    return { address: circle.address, isConnected: true, walletChainId: net.chainId, wrongNetwork: false, kind: 'circle' as const }
   return {
+    kind: 'browser' as const,
     address,
     isConnected,
     walletChainId: chainId,

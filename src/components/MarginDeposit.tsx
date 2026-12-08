@@ -8,7 +8,7 @@ import { Button, Field, TxStatus, inputClass } from './ui'
 import { FundFromAnyChain } from './FundFromAnyChain'
 import { StepTracker } from './StepTracker'
 
-/** Deposit USDC into the Tenor margin balance. Asks for a permission only when the allowance is too low. `needed` pre-fills the shortfall. */
+/** Deposit USDC into the Antex margin balance. Asks for a permission only when the allowance is too low. `needed` pre-fills the shortfall. */
 export function MarginDeposit({ needed }: { needed?: bigint }) {
   const { net } = useNet()
   const { address } = useWallet()
@@ -41,7 +41,7 @@ export function MarginDeposit({ needed }: { needed?: bigint }) {
     <div>
       <div className="mb-3 grid grid-cols-2 gap-4 text-sm">
         <div>
-          <div className="label">Free margin in Tenor</div>
+          <div className="label">Free margin in Antex</div>
           <div className="num mt-1 font-semibold">{bal.data ? `${fmtToken(bal.data.freeUsdc)} USDC` : '–'}</div>
         </div>
         <div>

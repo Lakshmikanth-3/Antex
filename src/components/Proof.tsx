@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useNet } from '@/hooks/network'
-import { useYield } from '@/hooks/data'
+import { useParams, useYield } from '@/hooks/data'
 import { PROOF_EVENTS, useBlockTimes, useProofChain, useProofData, type ProofEvent } from '@/hooks/proof'
 import { fmtDateTime, fmtToken } from '@/lib/math'
 import { SCENARIOS } from '@/lib/refusal'
@@ -11,12 +11,16 @@ import { ScanProgress, Skeleton } from './ScanProgress'
 import { vaultLabel } from './YieldPanel'
 
 const STUDIO_URL = 'https://studio.arc.io/app/e5ec61eb-5f78-47d8-8423-d315eba31d29'
-const REPO_URL = 'https://github.com/Lakshmikanth-3/Tenor'
+const REPO_URL = 'https://github.com/Lakshmikanth-3/Antex'
+
+/** Contract rates are annual, scaled by 1e18 (0.04e18 = 4%). */
+const pct = (v: bigint) => `${(Number(v) / 1e16).toFixed(2)}%`
 
 export function Proof() {
   const { net } = useNet()
   const chain = useProofChain()
   const yieldInfo = useYield()
+  const params = useParams()
   const [filter, setFilter] = useState<Set<ProofEvent>>(new Set())
   const eurc = chain.data?.eurc ?? net.eurc
   const { activity, rows, counts, totals, total } = useProofData(filter, net.usdc, eurc)
@@ -42,13 +46,13 @@ export function Proof() {
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-8">
       <h1 className="display mb-1 text-3xl font-semibold text-ink">Proof</h1>
       <p className="mb-6 max-w-xl text-muted">
-        Everything here is read from {net.label} in your browser: the contracts, every Tenor event since deployment, and the totals computed from them.
+        Everything here is read from {net.label} in your browser: the contracts, every Antex event since deployment, and the totals computed from them.
       </p>
 
       {!net.tenor ? (
         <div className="mb-6">
-          <Notice tone="info" title={`Tenor is not deployed on ${net.label} yet`}>
-            No Tenor address is configured for this network, so there is no activity to show. The token contracts below are real; switch to Testnet to see live history.
+          <Notice tone="info" title={`Antex is not deployed on ${net.label} yet`}>
+            No Antex address is configured for this network, so there is no activity to show. The token contracts below are real; switch to Testnet to see live history.
           </Notice>
         </div>
       ) : null}
@@ -61,10 +65,10 @@ export function Proof() {
 
       <div className="space-y-6">
         <Card>
-          <SectionTitle hint={net.deployBlock !== undefined ? `Tenor deploy block ${net.deployBlock.toString()}` : 'Tenor deploy block not set'}>Contracts</SectionTitle>
+          <SectionTitle hint={net.deployBlock !== undefined ? `Antex deploy block ${net.deployBlock.toString()}` : 'Antex deploy block not set'}>Contracts</SectionTitle>
           <ul className="divide-y divide-line text-sm">
             {[
-              net.tenor ? { label: 'Tenor', note: 'Forwards, margin and settlement', address: net.tenor } : undefined,
+              net.tenor ? { label: 'Antex', note: 'Forwards, margin and settlement (contract name: Tenor)', address: net.tenor } : undefined,
               chain.data?.vault
                 ? { label: 'Yield vault', note: vaultLabel(kind), address: chain.data.vault }
                 : net.tenor && chain.data
@@ -86,6 +90,23 @@ export function Proof() {
               ))}
           </ul>
         </Card>
+
+        {net.tenor ? (
+          <Card>
+            <SectionTitle hint="Set by the owner, read live from the contract">Trust settings</SectionTitle>
+            <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+              <Stat label="USD reference rate" value={params.data ? pct(params.data.rUsd) : <Skeleton className="w-16" />} sub="allowed 0% to 50% a year" />
+              <Stat label="EUR reference rate" value={params.data ? pct(params.data.rEur) : <Skeleton className="w-16" />} sub="allowed 0% to 50% a year" />
+              <Stat label="Quote band" value={params.data ? `±${(Number(params.data.bandBps) / 100).toFixed(2)}%` : <Skeleton className="w-16" />} sub="around the parity forward, max ±5%" />
+              <Stat label="Per-trade cap" value={params.data ? `${fmtToken(params.data.maxNotionalUsd6)} USDC` : <Skeleton className="w-16" />} sub="maximum notional" />
+            </div>
+            {params.data ? (
+              <p className="mt-4 text-sm text-muted">
+                Owner: <AddressLink address={params.data.owner} label={params.data.owner} />. The owner can change these settings and the dealer allowlist, but cannot move user funds.
+              </p>
+            ) : null}
+          </Card>
+        ) : null}
 
         {net.tenor ? (
           <>

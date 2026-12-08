@@ -1,4 +1,4 @@
-# Tenor: on-chain evidence
+# Antex: on-chain evidence
 
 Every row links to the Arc explorer. Testnet = Arc Testnet (5042002). Mainnet rows are added after the mainnet deploy.
 
@@ -11,7 +11,7 @@ Every row links to the Arc explorer. Testnet = Arc Testnet (5042002). Mainnet ro
 | Tenor v2 (yield-bearing margin) | Testnet | [0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee](https://explorer.testnet.arc.io/address/0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee) | Arc Studio |
 | MockYieldVault (v2's first vault) | Testnet | [0xf724adeaa22f546b84e796c09734e36f13d9dd4b](https://explorer.testnet.arc.io/address/0xf724adeaa22f546b84e796c09734e36f13d9dd4b) | Arc Studio |
 | USYCYieldVault adapter (allowlisted by Circle) | Testnet | [0x3b636e4ce4d4991115cba54f57ec451702371179](https://explorer.testnet.arc.io/address/0x3b636e4ce4d4991115cba54f57ec451702371179) | Outside Studio (Claude), see note |
-| Tenor | **Mainnet** | _pending_ | Arc Studio bytecode |
+| Antex | **Mainnet** | _pending_ | Arc Studio bytecode |
 
 External contracts used: USDC `0x3600…0000`, EURC testnet `0x89B5…D72a` / mainnet `0xbEf5…21c1`, USYC Teller testnet `0x9fdF…105A`, Chainlink EUR/USD mainnet `0xDd5B…DE0D`.
 
@@ -42,19 +42,48 @@ External contracts used: USDC `0x3600…0000`, EURC testnet `0x89B5…D72a` / ma
 | Dealer withdraws | 0x61d2d1fd…123aed |
 | Hedger withdraws: remaining USYC redeemed to USDC | 0x21e76a21…008d81 |
 
-End state: Tenor holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
+End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 
 ## Tests
 
-- Studio: 132 Foundry tests for v1 (unit, fuzz, invariant), then the v2 yield suites (Yield, YieldFailure, YieldInvariant, YieldOwner, YieldTrade). Two audit passes, Slither with no High findings.
+- Total today: **245 Foundry tests passing** across 17 suites (`forge test --summary`, run 2026-12-07). History: Studio wrote 132 tests for v1 (unit, fuzz, invariant), then the v2 yield suites (Yield, YieldFailure, YieldInvariant, YieldOwner, YieldTrade). Two automated review passes in Arc Studio and Slither, no High findings. No third-party audit.
 - Adapter: 17/17 local end-to-end checks against the real Tenor v2 code and a Teller mock that enforces caller/receiver allowlisting ([test/e2e.mjs](../usyc-adapter/test/e2e.mjs)).
 - Refusal room: 8 attacks rejected with named errors (StalePrice, OffMarketRate, NonceUsed, BadSignature, QuoteExpired, MarginLocked, AlreadySettled, NotMatured), plus one valid control.
 
 ## Findings worth knowing
 
-- The USYC Teller limits the adapter to **1 USDC subscribe and 1 USDC redeem per day** on testnet. Over the limit, Tenor's deposit simply stays plain USDC (fail-safe, tested).
-- The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Tenor and its users do not.
+- The USYC Teller limits the adapter to **1 USDC subscribe and 1 USDC redeem per day** on testnet. Over the limit, Antex's deposit simply stays plain USDC (fail-safe, tested).
+- The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Antex and its users do not.
 - USYC price at test time: 1.141868 USDC; yield 3.778% gross / 3.4% net (Hashnote portal).
+
+## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
+
+1 USDC bridged from Ethereum Sepolia to the same wallet on Arc Testnet (`0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`) through the app's Fund from any chain panel with MetaMask. Circle's attestation completed (source domain 0 → destination domain 26). The SDK's own mint step failed because the wallet had not yet allowed this site on Arc Testnet; the app then finished the transfer itself with Circle's attestation (`receiveMessage` on Arc's MessageTransmitterV2), which is now built into the panel as **Finish transfer**.
+
+| What happened | Tx |
+| --- | --- |
+| Approve USDC on Sepolia | [0x6fbc667e…8b36](https://sepolia.etherscan.io/tx/0x6fbc667e12c0a31df7d120f893d42d5d32065ca4b11c9eb8cdbca0de9aac8b36) |
+| Burn 1 USDC on Sepolia (CCTP v2 depositForBurn) | [0x80a407ec…2264](https://sepolia.etherscan.io/tx/0x80a407ec4ae295e03f0a01c99928d3b04fb333d19db97616fba67562bee32264) |
+| Mint 1 USDC on Arc Testnet (receiveMessage) | [0xe982833a…070f](https://explorer.testnet.arc.io/tx/0xe982833adc381c8e15a3ae4a110f8ea1b53b39fcd3c33856f02e85be671b070f) |
+
+**Second run, same day:** another 1 USDC, after MetaMask had permission for Arc Testnet. The SDK completed approve, burn and mint itself, with no manual finish. The wallet's Arc balance rose from 20.995579 to 21.991160 USDC (gas on Arc is paid in USDC).
+
+| What happened | Tx |
+| --- | --- |
+| Approve USDC on Sepolia | [0x2ccff0ea…fd65](https://sepolia.etherscan.io/tx/0x2ccff0ea876ab30e29b1795d0138f9155f1ba26526a63d2a4f0c49704f68fd65) |
+| Burn 1 USDC on Sepolia | [0xb7f89159…8b1f](https://sepolia.etherscan.io/tx/0xb7f891598fdea98f34fc4828e47c01517de84308c38dbd33f37aba2d76898b1f) |
+| Mint on Arc Testnet (receiveMessage) | [0x4056a798…879f](https://explorer.testnet.arc.io/tx/0x4056a79801c3264c08ba049ba5dab9ca54800a360f5576d4a9ab703ab7b1879f) |
+
+## Circle Wallets (user-controlled), Arc Testnet: 2026-12-08
+
+A business with no browser wallet signs in with a Circle user-controlled wallet (PIN set in Circle's window), funds it from the Circle faucet, and uses Antex. Each transaction below was approved with the user's PIN; the server only created the Circle challenge.
+
+| What happened | Tx |
+| --- | --- |
+| Circle Wallet `0xe711c17be3221cf2176196c6ac812f7edb8c73cd` (EOA on ARC-TESTNET) funded with 20 USDC from faucet.circle.com | [address](https://explorer.testnet.arc.io/address/0xe711c17be3221cf2176196c6ac812f7edb8c73cd) |
+| Allow USDC (approve Antex) | [0x0a89bed3…8e27fb](https://explorer.testnet.arc.io/tx/0x0a89bed361fb990a284ce6e2a23f060e83effd5e638c12199e78bb35518e27fb) |
+| Deposit 1 USDC margin | [0x24ad0e04…6602ea](https://explorer.testnet.arc.io/tx/0x24ad0e04f32cf70e938ba810f5d9ce060baf23c066122103db5ea3444b6602ea) |
+| Withdraw 1 USDC back to the Circle Wallet | [0xadb46128…ae3884](https://explorer.testnet.arc.io/tx/0xadb46128439ce3668672ba928f7719ba2f74abe385803e6312cf3fd91fae3884) |
 
 ## Note on what was built where
 

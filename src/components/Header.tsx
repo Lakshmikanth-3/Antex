@@ -39,8 +39,8 @@ export function Header() {
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src="/logo.png" alt="Tenor logo" className="h-9 w-9 rounded-lg" />
-          <span className="display text-xl font-semibold text-ink">Tenor</span>
+          <img src="/logo.png" alt="Antex logo" className="h-9 w-9 rounded-lg" />
+          <span className="display text-xl font-semibold text-ink">Antex</span>
         </Link>
         <nav aria-label="Primary" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1">
           {items.map((n) => {

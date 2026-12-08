@@ -25,7 +25,7 @@ const toLocalInput = (ts: number) => {
 export function Dealer() {
   const { net } = useNet()
   const { params: qs } = useLocation()
-  const { address, isConnected } = useWallet()
+  const { address, isConnected, kind } = useWallet()
   const isDealer = useIsDealer(address)
   const params = useParams()
   const bal = useBalances(address)
@@ -113,6 +113,18 @@ export function Dealer() {
     } catch (e) {
       if (!isUserRejection(e)) setSignError(decodeRevert(e).message)
     }
+  }
+
+  if (kind === 'circle') {
+    return (
+      <Shell>
+        <Card className="text-center">
+          <p className="mb-4 text-ink-2">
+            Dealers sign quotes with a browser wallet such as MetaMask. Sign out of the Circle Wallet (top right), then connect the allowlisted dealer wallet.
+          </p>
+        </Card>
+      </Shell>
+    )
   }
 
   if (!isConnected) {

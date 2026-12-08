@@ -41,7 +41,7 @@ export function Refusal() {
         </Button>
       </div>
       {!tenor ? (
-        <Notice tone="warn" title="No Tenor contract on this network">
+        <Notice tone="warn" title="No Antex contract on this network">
           Switch to testnet to run the scenarios.
         </Notice>
       ) : (

@@ -12,6 +12,7 @@ import { txUrl } from '@/lib/networks'
 import { shortAddr } from '@/lib/math'
 import { recordTx } from '@/lib/txstore'
 import { useAtomic } from './useAtomic'
+import { sendCircleCall, useCircleSession } from '@/lib/circle/userWallet'
 import { useNet } from './network'
 
 export type TxPhase = 'idle' | 'simulating' | 'wallet' | 'confirming' | 'done' | 'error'
@@ -48,7 +49,10 @@ const single = (label: string, call: Call): Step => ({ id: label, kind: 'settle'
 export function useTx() {
   const { net, client } = useNet()
   const config = useConfig()
-  const { address, chainId } = useAccount()
+  const { address: browserAddress, chainId } = useAccount()
+  const circle = useCircleSession()
+  const viaCircle = !!circle?.address && circle.network === net.key
+  const address = viaCircle ? circle.address : browserAddress
   const { switchChainAsync } = useSwitchChain()
   const { sendTransactionAsync } = useSendTransaction()
   const qc = useQueryClient()
@@ -69,6 +73,7 @@ export function useTx() {
       }
       // The wallet may be on another account than the one that started the flow: say which, before anything is sent.
       const accountGuard = (): boolean => {
+        if (viaCircle) return true // Circle signs for exactly the session wallet
         const active = getAccount(config).address
         if (!same(active, required)) {
           setState((s) => ({
@@ -103,11 +108,11 @@ export function useTx() {
       }
 
       try {
-        if (chainId !== net.chainId) await switchChainAsync({ chainId: net.chainId })
-        const base: TxState = { phase: 'simulating', label, steps: tracked, stepIndex: 0, required, active: getAccount(config).address }
+        if (!viaCircle && chainId !== net.chainId) await switchChainAsync({ chainId: net.chainId })
+        const base: TxState = { phase: 'simulating', label, steps: tracked, stepIndex: 0, required, active: viaCircle ? required : getAccount(config).address }
 
         // Atomic batch: one wallet confirmation for the whole plan. Any failure before the wallet accepted it falls back to sequential.
-        if (atomic && steps.length > 1) {
+        if (atomic && !viaCircle && steps.length > 1) {
           setState({ ...base, batched: true })
           let submitted = false
           try {
@@ -162,7 +167,9 @@ export function useTx() {
           if (!accountGuard()) return false
           if (!(await simulate(step, i, false))) return false
           setState({ ...here, phase: 'wallet', hash: undefined })
-          const hash = await sendTransactionAsync({ to: step.call.to, data: step.call.data, chainId: net.chainId, account: required })
+          const hash = viaCircle
+            ? await sendCircleCall({ to: step.call.to, data: step.call.data })
+            : await sendTransactionAsync({ to: step.call.to, data: step.call.data, chainId: net.chainId, account: required })
           setState({ ...here, phase: 'confirming', hash })
           const receipt = await client.waitForTransactionReceipt({ hash })
           recordTx({ hash, label: step.label, chainId: net.chainId, ts: Date.now(), status: receipt.status === 'success' ? 'success' : 'reverted' })
@@ -186,12 +193,12 @@ export function useTx() {
         return false
       }
     },
-    [address, atomic, chainId, client, config, net, qc, sendTransactionAsync, switchChainAsync],
+    [address, atomic, chainId, client, config, net, qc, sendTransactionAsync, switchChainAsync, viaCircle],
   )
 
   /** One transaction. Same safety as runSteps: simulated first, account checked, toast on confirmation. */
   const run = useCallback((label: string, call: Call) => runSteps([single(label, call)]), [runSteps])
 
   const reset = useCallback(() => setState({ phase: 'idle' }), [])
-  return { state, run, runSteps, reset, atomic, busy: ['simulating', 'wallet', 'confirming'].includes(state.phase) }
+  return { state, run, runSteps, reset, atomic: atomic && !viaCircle, busy: ['simulating', 'wallet', 'confirming'].includes(state.phase) }
 }

@@ -1,8 +1,12 @@
-# Tenor
+# Antex
+
+> **Antex** was previously called **Tenor**. The deployed smart contracts keep their on-chain name `Tenor` (contracts cannot be renamed after deployment). The GitHub repository moved from `Lakshmikanth-3/Tenor` to `Lakshmikanth-3/Antex` (old links redirect).
+
+[![CI](https://github.com/Lakshmikanth-3/Antex/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshmikanth-3/Antex/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Lock your EUR/USD rate today. Settle USDC and EURC in one transaction on the date you chose.**
 
-A small business that earns dollars but pays costs in euros (or the other way round) has no simple way to lock an exchange rate: banks want credit lines and large minimums. Tenor is a deliverable FX forward on Arc. A business and a dealer agree a rate for a future date, both post USDC margin, the contract enforces margin calls, and at maturity USDC and EURC swap atomically: both legs or neither. Idle margin can earn yield in Circle USYC while the hedge is open.
+A small business that earns dollars but pays costs in euros (or the other way round) has no simple way to lock an exchange rate: banks want credit lines and large minimums. Antex is a deliverable FX forward on Arc. A business and a dealer agree a rate for a future date, both post USDC margin, the contract enforces margin calls, and at maturity USDC and EURC swap atomically: both legs or neither. Idle margin can earn yield in Circle USYC while the hedge is open.
 
 Built end to end with [Arc Studio](https://studio.arc.io) for Arc Microgrants.
 
@@ -37,7 +41,7 @@ Built end to end with [Arc Studio](https://studio.arc.io) for Arc Microgrants.
 | **Lock rate: 1 USDC cash-settled forward opened** | [0x547e61e2…b8911](https://explorer.arc.io/tx/0x547e61e21234dcac8c29b4aeb39391209192dfa3b3ec9f1210459bc32b4b8911) |
 | Mark against the Chainlink EUR/USD price | [0xc2d74313…b88a4](https://explorer.arc.io/tx/0xc2d74313399930e4b5ef5312f0562423cbe899724e4b8447fa27f9fb07db88a4) |
 | Settle at maturity | [0x7c6713be…8b989](https://explorer.arc.io/tx/0x7c6713bed9ec2b60e19e33a4626d72be9c3b2cf140585ca8ffb92209efc8b989) |
-| **Withdraw: 0.05 USDC from Tenor to the business wallet** | [0xf2e036b3…a398c](https://explorer.arc.io/tx/0xf2e036b36444f20e3b913754b9bde42c830677436ce0574b8b924263ab4a398c) |
+| **Withdraw: 0.05 USDC from Antex to the business wallet** | [0xf2e036b3…a398c](https://explorer.arc.io/tx/0xf2e036b36444f20e3b913754b9bde42c830677436ce0574b8b924263ab4a398c) |
 
 All eight Refusal room attacks were also run against the mainnet contract and refused.
 
@@ -77,15 +81,16 @@ All eight Refusal room attacks were also run against the mainnet contract and re
 
 ### Tests and attacks
 
-- **245 Foundry tests passing** (unit, fuzz and invariant): solvency (all balances equal tokens held), variation margin is zero-sum, delivery moves exact amounts, owner can never move user funds, yield vault failure can never block settlement.
-- Two audit passes and Slither inside Arc Studio, no High findings.
+- **245 Foundry tests passing** across 17 suites (unit, fuzz and invariant; reproduce with `forge test --summary`, last run 2026-12-07): solvency (all balances equal tokens held), variation margin is zero-sum, delivery moves exact amounts, owner can never move user funds, yield vault failure can never block settlement.
+- Two automated review passes and Slither inside Arc Studio, no High findings. **No third-party audit.**
 - **Refusal room**: eight attacks run live against the deployed contract and refused by name: `StalePrice`, `OffMarketRate`, `NonceUsed` (replayed quote), `BadSignature` (forged quote), `QuoteExpired`, `MarginLocked`, `AlreadySettled`, `NotMatured`, plus one valid control that passes.
 - USYC adapter: 17/17 local end-to-end checks against the real Tenor v2 code.
-- **Proof page** in the app: the contracts with explorer links, every Tenor event since deployment (filterable, newest first), live totals (trades, notional, delivered amounts, margin held in USYC), all read from the chain in your browser. It also works on mainnet and shows a notice until Tenor is deployed there.
+- **Proof page** in the app: the contracts with explorer links, every Antex event since deployment (filterable, newest first), live totals (trades, notional, delivered amounts, margin held in USYC), all read from the chain in your browser. It also works on mainnet and shows a notice until Antex is deployed there.
 - **Two dashboards**: switch between Business (hedger) and Dealer at the top. Each side gets a six-step rail (request a rate to withdraw everything) whose status is read from your wallet on chain, with a button to the screen for each step and your trades in that role below.
 - **Fewer wallet popups**: one button per goal (Lock rate, Fund my leg, Withdraw everything) with a step tracker. Permissions are asked only when the allowance is too low, and for a reusable amount (five times the per-trade cap, or your wallet balance if lower); My trades shows who can spend how much and a Revoke link. On Arc every step is confirmed separately: batched smart-account transactions revert there, so batching is switched off on Arc testnet and mainnet. Every call is simulated first, so one that would fail never opens the wallet.
 - **Wallet choice**: wallets are picked by EIP-6963 with MetaMask recommended, so another installed wallet cannot intercept requests.
-- **Fund from any chain**: every margin deposit panel and the fund-leg step link to Circle's CCTP and Gateway docs (and the testnet faucet) and show your USDC and EURC balances on Arc. Links only, no extra contract calls.
+- **Fund from any chain (Circle App Kit, CCTP v2)**: every margin deposit panel and the fund-leg step can bridge the user's own USDC from Ethereum, Base, Arbitrum, OP Mainnet, Polygon or Avalanche (Sepolia/Fuji testnets on Arc Testnet) to the same wallet on Arc: approve and burn on the source chain, Circle attestation, mint on Arc, all signed in the user's wallet. Progress, explorer links, clear failure messages and resume after a pending attestation are shown in the panel. Code: [`src/lib/circle/fundMargin.ts`](src/lib/circle/fundMargin.ts) (bridge logic, unit-tested) and [`src/components/FundFromAnyChain.tsx`](src/components/FundFromAnyChain.tsx) (UI). The SDK is loaded only when a user starts a transfer.
+- **Circle Wallets for businesses without MetaMask (user-controlled)**: "No wallet? Use your email" in the wallet chooser. Circle emails a one-time code, the user sets a PIN in Circle's own window, and gets an Arc wallet (EOA, gas in USDC). Every Antex action (deposit, lock rate, fund leg, settle, withdraw) is approved with that PIN; Antex never sees the key. The server functions in [`api/circle/`](api/circle) hold the Circle API key and can only target the Antex, USDC and EURC contracts ([`src/lib/circle/policy.ts`](src/lib/circle/policy.ts), unit-tested). Browser side: [`src/lib/circle/userWallet.ts`](src/lib/circle/userWallet.ts). MetaMask stays the default; dealers sign quotes with a browser wallet.
 
 ---
 
@@ -99,7 +104,7 @@ flowchart LR
   D["Dealer<br/>MetaMask"] -- "EIP-712 quote (off-chain link)" --> B
   D -- "margin, withdraw" --> T
   subgraph Arc["Arc (USDC gas, sub-second finality)"]
-    T["Tenor contract"]
+    T["Antex contract"]
     F["Chainlink EUR/USD"]
     U["USDC"]
     E["EURC"]
@@ -119,7 +124,7 @@ flowchart LR
 sequenceDiagram
   participant D as Dealer
   participant B as Business
-  participant T as Tenor (Arc)
+  participant T as Antex (Arc)
   participant C as Chainlink EUR/USD
   D->>T: depositMargin (USDC)
   D-->>B: signed quote link (EIP-712, no gas)
@@ -168,15 +173,15 @@ stateDiagram-v2
 - **Deterministic sub-second finality**: a settlement that cannot be rolled back.
 - **Fees of a fraction of a cent in USDC** make frequent marking practical, which keeps exposure small.
 - **Chainlink EUR/USD and Circle USYC are live on Arc.**
-- **Next to Circle StableFX:** StableFX settles spot USDC↔EURC within at most one day. Tenor extends the same both-or-neither delivery to a fixed rate on a future date, with margin and default handling.
+- **Next to Circle StableFX:** StableFX settles spot USDC↔EURC within at most one day. Antex extends the same both-or-neither delivery to a fixed rate on a future date, with margin and default handling.
 
 ## Yield-bearing margin with Circle USYC
 
 Each side posts about 5% of the notional, so roughly 10% sits idle until maturity. With Tenor v2 an account can hold its free margin in Circle USYC, a tokenized money-market fund.
 
-- Optional, per account ("Earn yield on idle margin" in My trades or Dealer). Off, Tenor behaves exactly like v1.
+- Optional, per account ("Earn yield on idle margin" in My trades or Dealer). Off, Antex behaves exactly like v1.
 - Only free margin goes into USYC. Margin locked in a trade is always plain USDC, so marks, margin calls, close-out and settlement never wait for a redemption.
-- Tenor talks to `USYCYieldVault` ([source](contracts/adapters/USYCYieldVault.sol)), a ~100-line adapter over Circle's USYC Teller. Only Tenor v2 can call it; it has no admin function that can move funds. It redeems to itself and forwards USDC, so only the adapter needs Circle's allowlist, not Tenor or its users.
+- Antex talks to `USYCYieldVault` ([source](contracts/adapters/USYCYieldVault.sol)), a ~100-line adapter over Circle's USYC Teller. Only Tenor v2 can call it; it has no admin function that can move funds. It redeems to itself and forwards USDC, so only the adapter needs Circle's allowlist, not Antex or its users.
 - At the 3.4% net yield seen in testing, 10,000 USDC of margin for 60 days earns about **56 USDC**.
 - Limits: USYC is permissioned. On testnet the Teller allows the adapter 1 USDC of subscriptions and 1 USDC of redemptions per day; over the limit, deposits simply stay plain USDC. On mainnet USYC is for eligible non-US institutions, so yield-bearing margin is a testnet feature for now.
 
@@ -187,6 +192,16 @@ Tenor v1, Tenor v2, the mock vault, all 245 tests and the web app were written, 
 ## Honest limits (v1)
 
 Reference interest rates are owner-set within bounds; one allowlisted dealer; 50 USDC cap per trade; not audited by a third party; no legal ISDA agreement behind the on-chain terms; testnet price comes from a mock feed the owner updates.
+
+## Regulatory position
+
+> Draft, not legal advice. To be reviewed by a qualified lawyer before any pilot with real businesses.
+
+- **Non-custodial software.** Antex is a set of smart contracts and a web app. Users and dealers sign every transaction in their own wallets; margin sits in the contract under its rules, and the owner cannot move user funds (covered by tests).
+- **Allowlisted dealers.** Only dealers on the owner-managed allowlist can quote. Today there is one dealer.
+- **Each party handles its own compliance.** Users and dealers are responsible for the rules that apply to them where they are, including any rules on FX derivatives, KYC and tax.
+- **Regulated activity through licensed partners.** If offering forwards to businesses requires a licence in a market, Antex will work with licensed partners there rather than act as the regulated party itself.
+- **No compliance claim.** Antex is not licensed by any regulator and does not claim to be compliant in any jurisdiction. It is capped at 50 USDC per trade and not audited by a third party.
 
 ## Roadmap
 
@@ -217,11 +232,16 @@ All values are public addresses and block numbers.
 | Name | Purpose |
 | --- | --- |
 | `VITE_NETWORK_DEFAULT` | `testnet` or `mainnet` on first load (a network chosen in the header is remembered and wins) |
-| `VITE_TENOR_ADDRESS_TESTNET` | Tenor on Arc Testnet (v2: `0xfa9d…3ee`) |
+| `VITE_TENOR_ADDRESS_TESTNET` | Antex on Arc Testnet (v2: `0xfa9d…3ee`) |
 | `VITE_DEPLOY_BLOCK_TESTNET` | Where event scanning starts (v2: 69655019) |
 | `VITE_FEED_TESTNET` / `VITE_EURC_TESTNET` | Mock feed and EURC on testnet |
 | `VITE_TENOR_ADDRESS_MAINNET` / `VITE_DEPLOY_BLOCK_MAINNET` | Tenor v2 on Arc Mainnet (`0x17e1…4212`, block 29052574). The app shows a notice while empty |
 | `VITE_FEED_MAINNET` / `VITE_EURC_MAINNET` | Chainlink EUR/USD and EURC on mainnet |
+
+| `VITE_CIRCLE_APP_ID` | Circle Wallets App ID (public). Empty hides the email sign-in |
+| `CIRCLE_API_KEY` | **Secret, server only.** Circle API key for `api/circle/*`. Set it in the Vercel project settings, or `.env.local` for `bun run dev`; never commit it |
+
+**Circle Wallets setup:** in the Circle Developer Console create a user-controlled wallets app, enable **Email** authentication (OTP), copy its App ID into `VITE_CIRCLE_APP_ID` and a matching API key (TEST for Arc Testnet, LIVE for Arc Mainnet) into `CIRCLE_API_KEY`. `bun run dev` serves `/api/circle/*` locally; Vercel serves them as functions.
 
 The public values above are committed in `.env.production`, which the production build reads; values set in your host's project settings override it.
 
@@ -236,3 +256,11 @@ The public values above are committed in `.env.production`, which the production
 ## Tech stack
 
 React, Vite, TypeScript, Tailwind CSS, wagmi, viem, ConnectKit · Solidity 0.8.28, Foundry, OpenZeppelin.
+
+## Security
+
+Unaudited by any third party and capped at 50 USDC per trade. See [SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## License
+
+[MIT](LICENSE)
