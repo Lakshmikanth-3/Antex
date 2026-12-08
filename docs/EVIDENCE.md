@@ -66,6 +66,14 @@ End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 | Burn 1 USDC on Sepolia (CCTP v2 depositForBurn) | [0x80a407ec…2264](https://sepolia.etherscan.io/tx/0x80a407ec4ae295e03f0a01c99928d3b04fb333d19db97616fba67562bee32264) |
 | Mint 1 USDC on Arc Testnet (receiveMessage) | [0xe982833a…070f](https://explorer.testnet.arc.io/tx/0xe982833adc381c8e15a3ae4a110f8ea1b53b39fcd3c33856f02e85be671b070f) |
 
+**Second run, same day:** another 1 USDC, after MetaMask had permission for Arc Testnet. The SDK completed approve, burn and mint itself, with no manual finish. The wallet's Arc balance rose from 20.995579 to 21.991160 USDC (gas on Arc is paid in USDC).
+
+| What happened | Tx |
+| --- | --- |
+| Approve USDC on Sepolia | [0x2ccff0ea…fd65](https://sepolia.etherscan.io/tx/0x2ccff0ea876ab30e29b1795d0138f9155f1ba26526a63d2a4f0c49704f68fd65) |
+| Burn 1 USDC on Sepolia | [0xb7f89159…8b1f](https://sepolia.etherscan.io/tx/0xb7f891598fdea98f34fc4828e47c01517de84308c38dbd33f37aba2d76898b1f) |
+| Mint on Arc Testnet (receiveMessage) | [0x4056a798…879f](https://explorer.testnet.arc.io/tx/0x4056a79801c3264c08ba049ba5dab9ca54800a360f5576d4a9ab703ab7b1879f) |
+
 ## Circle Wallets (user-controlled), Arc Testnet: 2026-12-08
 
 A business with no browser wallet signs in with a Circle user-controlled wallet (PIN set in Circle's window), funds it from the Circle faucet, and uses Antex. Each transaction below was approved with the user's PIN; the server only created the Circle challenge.
