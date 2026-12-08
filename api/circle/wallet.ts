@@ -3,8 +3,8 @@
  * New users get a PIN-setup challenge that also creates the wallet; users who already have a PIN get a create-wallet challenge.
  * Accounts are EOAs: on Arc gas is paid in USDC, and smart-account batches are not used by Antex.
  */
-import { circleBlockchain, isNetwork } from '../../src/lib/circle/policy'
-import { circle, fail, json, readJson } from './_lib'
+import { circleBlockchain, isNetwork } from '../../src/lib/circle/policy.js'
+import { circle, fail, json, readJson } from './_lib.js'
 
 export async function POST(req: Request) {
   const b = await readJson(req)

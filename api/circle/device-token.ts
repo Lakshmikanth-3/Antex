@@ -1,6 +1,6 @@
 /** POST { email, deviceId } → device token for Circle's email one-time-code login. */
-import { isEmail } from '../../src/lib/circle/policy'
-import { circle, fail, json, readJson } from './_lib'
+import { isEmail } from '../../src/lib/circle/policy.js'
+import { circle, fail, json, readJson } from './_lib.js'
 
 export async function POST(req: Request) {
   const b = await readJson(req)

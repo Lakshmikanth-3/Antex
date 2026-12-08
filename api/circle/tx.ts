@@ -1,5 +1,5 @@
 /** POST { userToken, challengeId } → { state, txHash } of the transaction a completed challenge created. */
-import { circle, fail, json, readJson } from './_lib'
+import { circle, fail, json, readJson } from './_lib.js'
 
 export async function POST(req: Request) {
   const b = await readJson(req)

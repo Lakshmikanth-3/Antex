@@ -3,8 +3,8 @@
  * The userId is a random UUID the browser keeps for this device. A token alone cannot move funds:
  * every transaction still needs the user's PIN in Circle's window.
  */
-import { isUserId } from '../../src/lib/circle/policy'
-import { circle, fail, json, readJson } from './_lib'
+import { isUserId } from '../../src/lib/circle/policy.js'
+import { circle, fail, json, readJson } from './_lib.js'
 
 export async function POST(req: Request) {
   const b = await readJson(req)

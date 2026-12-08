@@ -1,6 +1,6 @@
 /** POST { userToken, walletId, contractAddress, callData, network } → challenge for the user to approve with their PIN. */
-import { parseExecute } from '../../src/lib/circle/policy'
-import { circle, env, fail, json, readJson } from './_lib'
+import { parseExecute } from '../../src/lib/circle/policy.js'
+import { circle, env, fail, json, readJson } from './_lib.js'
 
 export async function POST(req: Request) {
   const parsed = parseExecute(await readJson(req), env())

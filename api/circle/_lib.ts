@@ -3,7 +3,7 @@
  * CIRCLE_API_KEY is a server-only secret (Vercel project env, or .env.local for `bun run dev`); it never reaches the browser.
  */
 import { initiateUserControlledWalletsClient, type CircleUserControlledWalletsClient } from '@circle-fin/user-controlled-wallets'
-import { describeCircleError } from '../../src/lib/circle/policy'
+import { describeCircleError } from '../../src/lib/circle/policy.js'
 
 let client: CircleUserControlledWalletsClient | undefined
 
