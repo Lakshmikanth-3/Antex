@@ -23,6 +23,8 @@ export type CircleSession = {
 
 const APP_ID = (import.meta.env as Record<string, string | undefined>).VITE_CIRCLE_APP_ID
 export const circleWalletsEnabled = !!APP_ID
+/** 'pin' (default) needs no email server; 'email' needs SMTP configured in the Circle console. */
+export const circleLoginMode: 'pin' | 'email' = (import.meta.env as Record<string, string | undefined>).VITE_CIRCLE_LOGIN === 'email' ? 'email' : 'pin'
 
 // ---- session store (sessionStorage: gone when the tab closes) ----
 const KEY = 'antex.circleSession'
@@ -87,6 +89,24 @@ async function runChallenge(challengeId: string): Promise<void> {
 }
 
 // ---- sign in ----
+const USER_KEY = 'antex.circleUserId'
+
+/**
+ * PIN-only sign-in: this device keeps a random Circle user id. First time, Circle asks the user to set a PIN and
+ * security questions (for recovery), and creates the wallet. No email or password is involved.
+ */
+export async function signInWithPin(network: CircleNetwork): Promise<CircleSession> {
+  let userId = localStorage.getItem(USER_KEY)
+  if (!userId) {
+    userId = crypto.randomUUID()
+    localStorage.setItem(USER_KEY, userId)
+  }
+  const login = await api<{ userToken: string; encryptionKey: string }>('session', { userId })
+  ;(await sdk()).setAuthentication(login)
+  save({ email: '', ...login, network, expiresAt: Date.now() + 55 * 60_000 })
+  return ensureWallet(network)
+}
+
 /** Step 1: emails a one-time code. Step 2 happens in Circle's window (`verifyOtp`), then the wallet is loaded or created. */
 export async function signInWithEmail(email: string, network: CircleNetwork): Promise<CircleSession> {
   const s = await sdk()

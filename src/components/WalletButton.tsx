@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ConnectKitButton } from 'connectkit'
 import { useAccount, useConnect, useConnectors } from 'wagmi'
 import { useNet } from '@/hooks/network'
-import { circleWalletsEnabled, ensureWallet, signInWithEmail, signOutCircle, useCircleSession } from '@/lib/circle/userWallet'
+import { circleLoginMode, circleWalletsEnabled, ensureWallet, signInWithEmail, signInWithPin, signOutCircle, useCircleSession } from '@/lib/circle/userWallet'
 import { describeCircleError, isEmail } from '@/lib/circle/policy'
 import { shortAddr } from '@/lib/math'
 import { Button, inputClass } from './ui'
@@ -61,7 +61,7 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
 
   const multiple = wallets.length > 1
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" role="presentation" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/40 p-4 sm:items-center" role="presentation" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -93,7 +93,7 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ul>
-        {circleWalletsEnabled ? <EmailSignIn onDone={onClose} /> : null}
+        {circleWalletsEnabled ? circleLoginMode === 'email' ? <EmailSignIn onDone={onClose} /> : <PinSignIn onDone={onClose} /> : null}
         {message || error ? (
           <p className="mt-3 text-sm text-danger" role="alert">
             {message ?? 'Could not connect.'}
@@ -118,7 +118,7 @@ function CircleAccount({ onSetup }: { onSetup: () => void }) {
   return (
     <div className="flex items-center gap-2">
       {here ? (
-        <span className="num rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink" title={`Circle Wallet for ${circle.email}`}>
+        <span className="num rounded-xl border border-line px-3 py-2 text-sm font-semibold text-ink" title={circle.email ? `Circle Wallet for ${circle.email}` : 'Circle Wallet'}>
           {shortAddr(circle.address!)} <span className="font-normal text-muted">· Circle</span>
         </span>
       ) : (
@@ -179,6 +179,43 @@ function EmailSignIn({ onDone }: { onDone: () => void }) {
           Continue
         </Button>
       </form>
+      {error ? (
+        <p className="mt-2 text-sm text-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** No wallet and no email needed: Circle creates a wallet protected by a PIN, set in Circle's own window. */
+function PinSignIn({ onDone }: { onDone: () => void }) {
+  const { net } = useNet()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+  const go = async () => {
+    setBusy(true)
+    setError(undefined)
+    try {
+      await signInWithPin(net.key)
+      onDone()
+    } catch (e) {
+      const d = describeCircleError(e)
+      if (!d.cancelled) setError(d.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <div className="font-semibold text-ink">No wallet? Create one with Circle</div>
+      <p className="mt-1 text-sm text-muted">
+        Circle creates a wallet for you on {net.label}, protected by a PIN only you know. You approve each transaction with it; Antex never holds your keys. The
+        wallet is tied to this browser, and Circle's security questions let you recover it.
+      </p>
+      <Button variant="secondary" className="mt-3 w-full" loading={busy} onClick={go}>
+        Create or open my Circle Wallet
+      </Button>
       {error ? (
         <p className="mt-2 text-sm text-danger" role="alert">
           {error}

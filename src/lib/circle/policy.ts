@@ -75,3 +75,6 @@ export function describeCircleError(err: unknown): { message: string; signedOut:
     return { message: 'The email code was not accepted. Request a new code and try again.', signedOut: false, cancelled: false }
   return { message: e.message ?? 'The Circle wallet request failed.', signedOut: false, cancelled: false }
 }
+
+/** PIN-only users are identified by a random UUID kept on their device. */
+export const isUserId = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)
