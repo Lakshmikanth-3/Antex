@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakshmikanth-3/Antex.git"
   },
-  "homepage": "https://arc-studio-e5ec61eb5f7847d88423d315.vercel.app",
+  "homepage": "https://antex-fx.vercel.app",
   "private": true,
   "type": "module",
   "scripts": {
