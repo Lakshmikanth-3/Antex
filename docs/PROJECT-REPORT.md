@@ -76,7 +76,7 @@ All 6 mainnet trades are between wallets the project controls. They show that th
 | R22 Demo video | ❌ To record |
 | R23 Transcript | ✅ Done |
 | R24 Screenshots | ✅ Done |
-| R25 Deck | ✅ Done (team slide needs names) |
+| R25 Deck | ✅ Done (team and business model filled in) |
 | R26 Drive folder | ❌ To create |
 
 ## 7. Remaining steps (all need you)
