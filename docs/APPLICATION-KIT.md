@@ -16,7 +16,8 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 | R14 Wording, R15 License, R16 Cleanup, R17 CI, R18 SECURITY.md | Done |
 | R20 Rename to Antex | Done in code. TODO: rename the GitHub repo and Vercel project |
 | R21 Regulatory position | Drafted in README. TODO: lawyer review |
-| R22–R26 Video, transcript, screenshots, deck, Drive folder | Drafts below. TODO: record, export, upload |
+| R25 Deck | Done: docs/Antex-deck.pptx (10 slides; add team members on slide 9) |
+| R22–R24, R26 Video, transcript, screenshots, Drive folder | Drafts below. TODO: record, export, upload |
 
 ## R22: video script (under 5:00)
 
