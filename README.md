@@ -27,7 +27,7 @@ Built end to end with [Arc Studio](https://studio.arc.io) for Arc Microgrants.
 | | |
 | --- | --- |
 | Tenor v2 | [`0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212`](https://explorer.arc.io/address/0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212) (deploy block 29052574, [deploy tx](https://explorer.arc.io/tx/0x49a52777bb5d8be980b82aa307c8bd8d320fbb8ce2f86af74eb4958b02b66d0b)) |
-| Owner | `0x825E71195C33d7979052639f53Ad5d3f8fDcde5B` (a single key today; moving to a Safe multisig is planned, see docs/EVIDENCE.md) |
+| Owner | Safe multisig `0x8E0C6d216e8e36200d4981ede144FDC061d6eB16` (2 of 2 signers, since 2026-12-09; see docs/EVIDENCE.md) |
 | Allowlisted dealer | `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A` (separate from the owner since 2026-12-09; yield vault off) |
 | EUR/USD price | Chainlink feed [`0xDd5B15443cd733D3966a50a3E48cB7DF9Fb5DE0D`](https://explorer.arc.io/address/0xDd5B15443cd733D3966a50a3E48cB7DF9Fb5DE0D) |
 | EURC | [`0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1`](https://explorer.arc.io/address/0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1) |

@@ -112,13 +112,16 @@ The owner `0x825E…de5B` allowlisted a separate dealer, the project's MetaMask 
 | setDealer(0x7aC0…B44A, true) | [0xd0ced4c6…](https://explorer.arc.io/tx/0xd0ced4c6acbb84ca15d5d05dfbc1cb001af75f05e5efde52855c4a56ccd698b5) |
 | setDealer(owner, false) | [0x6d1017fa…](https://explorer.arc.io/tx/0x6d1017faa563b8d7b9fe52fef7c9ad8176ff623b9e9f3e7e6236935145228028) |
 
-## Owner multisig (R7): not done yet
+## Owner multisig (R7): done, 2026-12-09
 
-`owner()` is still the single key `0x825E…de5B`. Safe supports Arc Mainnet (chain 5042 is listed by safe-config.safe.global, and the Safe singleton and proxy factory are deployed there), so the move is possible. The contract uses Ownable2Step:
+The Antex mainnet contract is now owned by a Safe multisig on Arc Mainnet, [`0x8E0C6d216e8e36200d4981ede144FDC061d6eB16`](https://explorer.arc.io/address/0x8E0C6d216e8e36200d4981ede144FDC061d6eB16) (Safe v1.5.0, **2 of 2** signers: `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A` and `0xaF85AaF15871B8aC9271F664D335300d6857A356`). The old single key `0x825E…de5B` no longer has owner rights. The handover used Ownable2Step:
 
-1. Create a Safe on Arc at https://app.safe.global (for example 2 of 3 signers).
-2. The owner calls `transferOwnership(safe)`.
-3. The Safe executes `acceptOwnership()` on the Antex contract. Only then does `owner()` change.
+| Step | Tx |
+| --- | --- |
+| Old owner calls `transferOwnership(safe)` | [0x6ec05fe2…](https://explorer.arc.io/tx/0x6ec05fe2a203320626d129568ddf26766cba7dca9fd7b26c7d901fe4544f4297) |
+| Safe executes `acceptOwnership()` (both signers signed) | [0x8da98b50…](https://explorer.arc.io/tx/0x8da98b50b942b12bd43cc07b7a75a8bb857919091733aca36b8129f8f1b88d62) (block 35463336) |
+
+Check: `owner()` returns the Safe and `pendingOwner()` returns zero.
 
 ## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
 
