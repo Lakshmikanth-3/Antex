@@ -103,6 +103,17 @@ Trades: #3, #4, #5, #6.
 | merchant: withdraw 0.010000 USDC | [0x94c4d19c…](https://explorer.arc.io/tx/0x94c4d19c562363951d099ff913658bc3122b4f96439f4d29790217e5862967f1) |
 | agent: withdraw 0.010000 USDC | [0xac9ef204…](https://explorer.arc.io/tx/0xac9ef2042d3981a69227ad9c3c9e6a2ed6c0dd38df8fc4638cab053a0f286dbb) |
 
+## Arc Mainnet: trade #7, recorded live in the app with MetaMask, 2026-12-09
+
+Recorded for the demo video. Dealer: MetaMask Account 1 `0x7aC0…B44A` signed the quote on the Dealer desk. Business side: MetaMask account `0xaF85…A356` (also a Safe signer, so a **project wallet**, not an outside user) opened the quote link and approved each step. Cash-settled, 0.2 USDC at 1.08880.
+
+| Step | Tx |
+| --- | --- |
+| Deposit margin 0.01 USDC | [0xd23c8137…](https://explorer.arc.io/tx/0xd23c8137d3a57888d1781d1676d3a149ad336e0efecb061d2fb0b9adba922317) |
+| Lock rate (open trade #7) | [0x4d2f2853…](https://explorer.arc.io/tx/0x4d2f285300abbf55eeec5679889ea716f95d5bbd92bb6d7d67aa48858c2dcb89) |
+| Settle at maturity (cash) | [0x79b66db0…](https://explorer.arc.io/tx/0x79b66db0cf7ba9f1a642fa71b5c5f2fead9359e5ff5a6007c7190dab7dbc0ddf) |
+| Withdraw margin | [0x014875e0…](https://explorer.arc.io/tx/0x014875e09512ab5262cec955784a2ca55b2225db324664ef1ce7a478674ccc91) |
+
 ## Arc Mainnet: owner and dealer separated (R6), 2026-12-09
 
 The owner `0x825E…de5B` allowlisted a separate dealer, the project's MetaMask wallet `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`, then removed itself from the dealer allowlist. Afterwards `dealers(0x7aC0…)` is true and `dealers(owner)` is false. Script: `scripts/mainnet-dealer.ts`.

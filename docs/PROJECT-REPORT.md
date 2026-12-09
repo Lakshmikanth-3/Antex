@@ -6,7 +6,7 @@
 
 Antex is a deliverable EUR/USD FX forward on Arc. A business (the hedger) and an allowlisted dealer agree a rate for a future date from a signed EIP-712 quote. Both sides post USDC margin. The contract marks the trade against Chainlink EUR/USD and enforces margin calls. At maturity it swaps USDC and EURC atomically, or settles the difference in cash in USDC. Idle margin can earn Circle USYC yield (testnet).
 
-**Status:** live on Arc Mainnet with real USDC and EURC. 6 mainnet trades so far, all between project-controlled wallets. The contract is now owned by a 2-of-2 Safe multisig. The remaining work is outside-world evidence: real users, letters of interest, a video and a legal review.
+**Status:** live on Arc Mainnet with real USDC and EURC. 7 mainnet trades so far, all between project-controlled wallets. The contract is now owned by a 2-of-2 Safe multisig. The remaining work is outside-world evidence: real users, letters of interest, a video and a legal review.
 
 ## 2. Links
 
@@ -50,7 +50,7 @@ Antex is a deliverable EUR/USD FX forward on Arc. A business (the hedger) and an
 - **Dealer separation (R6):** dealer 0x7aC0…B44A allowlisted ([0xd0ced4c6…](https://explorer.arc.io/tx/0xd0ced4c6acbb84ca15d5d05dfbc1cb001af75f05e5efde52855c4a56ccd698b5)), and the owner removed from the allowlist ([0x6d1017fa…](https://explorer.arc.io/tx/0x6d1017faa563b8d7b9fe52fef7c9ad8176ff623b9e9f3e7e6236935145228028)).
 - **Multisig owner (R7):** transferOwnership ([0x6ec05fe2…](https://explorer.arc.io/tx/0x6ec05fe2a203320626d129568ddf26766cba7dca9fd7b26c7d901fe4544f4297)), then the Safe executed acceptOwnership ([0x8da98b50…](https://explorer.arc.io/tx/0x8da98b50b942b12bd43cc07b7a75a8bb857919091733aca36b8129f8f1b88d62), block 35463336). `owner()` now returns the Safe.
 
-All 6 mainnet trades are between wallets the project controls. They show that the contract works with real money. They are **not** user adoption.
+All 7 mainnet trades are between wallets the project controls. They show that the contract works with real money. They are **not** user adoption.
 
 ### Arc Testnet
 
@@ -67,7 +67,7 @@ All 6 mainnet trades are between wallets the project controls. They show that th
 | R2 Circle Wallets | ✅ Done (testnet). Mainnet needs a live key |
 | R6 Separate dealer on mainnet | ✅ Done |
 | R7 Owner behind a multisig | ✅ Done (2-of-2 Safe) |
-| R9 ≥10 mainnet trades from ≥3 wallets | ⚠️ 6 trades, 5 wallets, all project-controlled. Real users needed |
+| R9 ≥10 mainnet trades from ≥3 wallets | ⚠️ 7 trades, 6 wallets, all project-controlled. Real users needed |
 | R10 Letters of interest | ⚠️ 0 signed. 5 contacts: 1 interested, 1 letter agreed, awaiting signature, 1 declined (see OUTREACH.md) |
 | R13 Tests | ✅ 245 passing |
 | R14–R18 Wording, license, cleanup, CI, SECURITY.md | ✅ Done |
