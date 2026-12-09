@@ -68,11 +68,11 @@ All 6 mainnet trades are between wallets the project controls. They show that th
 | R6 Separate dealer on mainnet | ✅ Done |
 | R7 Owner behind a multisig | ✅ Done (2-of-2 Safe) |
 | R9 ≥10 mainnet trades from ≥3 wallets | ⚠️ 6 trades, 5 wallets, all project-controlled. Real users needed |
-| R10 Letters of interest | ❌ 0 so far |
+| R10 Letters of interest | ⚠️ 0 signed. 5 contacts: 1 interested, 1 considering a letter, 1 declined (see OUTREACH.md) |
 | R13 Tests | ✅ 245 passing |
 | R14–R18 Wording, license, cleanup, CI, SECURITY.md | ✅ Done |
 | R20 Rename to Antex | ✅ Done (repo and Vercel) |
-| R21 Regulatory position | ⚠️ Drafted. Needs a lawyer review |
+| R21 Regulatory position | ⚠️ Drafted. A law firm proposed a 7-area review; scope and fee requested |
 | R22 Demo video | ❌ To record |
 | R23 Transcript | ✅ Done |
 | R24 Screenshots | ✅ Done |

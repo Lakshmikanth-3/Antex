@@ -11,11 +11,11 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 | R7 Owner behind a multisig | Done. Owner is Safe 0x8E0C…eB16 (2 of 2), accept tx 0x8da98b50… (EVIDENCE.md) |
 | R9 ≥10 mainnet trades, ≥3 wallets | 6 mainnet trades (1 physical delivery, 5 cash), 5 wallets, all project-controlled; real users still needed |
 | R2 Circle Wallets (user-controlled, PIN) | Done on testnet: sign-up, deposit, withdraw (see EVIDENCE.md). Mainnet needs a LIVE Circle key |
-| R10 Letters of interest | TODO (0 so far; report honestly) |
+| R10 Letters of interest | In progress: 0 signed; 5 contacts, 1 interested, 1 considering, 1 declined (docs/OUTREACH.md) |
 | R13 Test count | Done: 245 passing (`forge test --summary`) |
 | R14 Wording, R15 License, R16 Cleanup, R17 CI, R18 SECURITY.md | Done |
 | R20 Rename to Antex | Done in code. TODO: rename the GitHub repo and Vercel project |
-| R21 Regulatory position | Drafted in README. TODO: lawyer review |
+| R21 Regulatory position | Drafted in README. Law firm contacted; scope and fee requested (docs/OUTREACH.md) |
 | R25 Deck | Done: docs/Antex-deck.pptx (10 slides; team: Lakshmi Kanth S, Khalid M, Samuel Dharshi, Narayanan; business model 0.10% fee per trade, planned) |
 | R23 Transcript | Done: docs/TRANSCRIPT.md (file, function, line for each Circle product) |
 | R24 Screenshots | Done: docs/screenshots/ (7 code, 2 diagrams, 3 live app pages) |
