@@ -74,6 +74,35 @@ Trade #2 on the live Antex contract (`0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212
 | Hedger: withdraw USDC margin | [0x0935e153…](https://explorer.arc.io/tx/0x0935e1534a4e7c6114264c7e64e9a6b96c5471c8599be01df2bd2eee2e2be3d1) |
 | Hedger: withdraw EURC | [0x3170c197…](https://explorer.arc.io/tx/0x3170c19712a841a1d67bad54890f0286a145d29a92f02122671f3654cba97271) |
 
+## Arc Mainnet: 4 cash-settled trades with the separate dealer, 2026-12-09
+
+Trades #3 to #6, each 0.2 USDC notional at about 1.08500, cash-settled at maturity (3:21 PM IST). The dealer `0x7aC0…B44A` signed the quotes in MetaMask on the Dealer page; three hedger wallets took them with `scripts/mainnet-batch.ts`. Raw output: `docs/mainnet-batch.json`.
+
+**All four wallets are controlled by the project** (dealer `0x7aC0…B44A`; hedgers `0x4B1b…7772`, `0x7Afa…1B6c`, `0x08f5…62A5`). These are test trades that exercise the mainnet contract with real USDC. They are not users and are not reported as traction.
+
+Trades: #3, #4, #5, #6.
+
+| Step | Tx |
+| --- | --- |
+| Owner: send 0.02 USDC gas money to agent | [0x18f7953f…](https://explorer.arc.io/tx/0x18f7953f619414e6ec2eabf3fe291fc5a5e5215cebe9cb3e7d59f1d11f94b1d4) |
+| hedger: allow 0.020000 USDC | [0xc3c5e41c…](https://explorer.arc.io/tx/0xc3c5e41cc4e8d22a05fab7664309e7676d23d40516614d44feb5095cebb987d1) |
+| hedger: deposit margin 0.020000 USDC | [0x3914bf76…](https://explorer.arc.io/tx/0x3914bf76f30740009c8230e78e1c724ecd30506fbcf19de3dd038a25f9545c5f) |
+| merchant: allow 0.010000 USDC | [0x79c1da09…](https://explorer.arc.io/tx/0x79c1da09518653e937038b2f18c6413334c0df2f94f72844da44fdeb93e31c65) |
+| merchant: deposit margin 0.010000 USDC | [0x6fe0482a…](https://explorer.arc.io/tx/0x6fe0482a05e42c9a3100a599d4f2e9f49ce8498d223d9231bd72acfc5f4b76a6) |
+| agent: allow 0.010000 USDC | [0xeb7e53a1…](https://explorer.arc.io/tx/0xeb7e53a1859f5d3004b5f073f1ece5e084a99f38c24a7b4247ca7a7391098a23) |
+| agent: deposit margin 0.010000 USDC | [0x6288a3ed…](https://explorer.arc.io/tx/0x6288a3edd243b228eceb028009f4d685d41e4c993294e2e5dfabf9d1f8e6ee14) |
+| hedger: lock rate, quote 1 | [0xbf1490f2…](https://explorer.arc.io/tx/0xbf1490f244deb328c84fd568fd74f0335acde04a3ad82a7ac527721b3f630fc7) |
+| hedger: lock rate, quote 2 | [0x6d984e0a…](https://explorer.arc.io/tx/0x6d984e0ab4834cfe13577c223b509b3bd5db8ac8135361497e95e1e398e4579d) |
+| merchant: lock rate, quote 3 | [0x800d5cd4…](https://explorer.arc.io/tx/0x800d5cd471301ad1d26734bbddd54af4e6974787b5bb7a81e44126482daf5f25) |
+| agent: lock rate, quote 4 | [0xd3d8894c…](https://explorer.arc.io/tx/0xd3d8894c45660fa2bd78ebff22ad135d2130c6f0f881f52c0bc96b375f617569) |
+| hedger: settle trade #3 (cash) | [0x204fd021…](https://explorer.arc.io/tx/0x204fd02113a8a6e72c15148db628e14b2eb39630aa8afd25e5d2e2d703fa8e9f) |
+| hedger: settle trade #4 (cash) | [0x331c2732…](https://explorer.arc.io/tx/0x331c27320e9c8027798ee5d87873d609db0adbdfbab6d99d4b1e2a765a297966) |
+| hedger: settle trade #5 (cash) | [0x6bda4c40…](https://explorer.arc.io/tx/0x6bda4c40469954220c4ee6ac12c9f42b2d57c05dfe2bea042aa0a918eaac0f53) |
+| hedger: settle trade #6 (cash) | [0x5e618388…](https://explorer.arc.io/tx/0x5e6183882a7062fd1a7a4041b94b55a1d1deb65f86360fba868f7e385fcb9ab9) |
+| hedger: withdraw 0.020000 USDC | [0x3930b389…](https://explorer.arc.io/tx/0x3930b38923b3dbb0e75599035e6fd9c37ebde0c9cb4459fc8a54a232ff21ad15) |
+| merchant: withdraw 0.010000 USDC | [0x94c4d19c…](https://explorer.arc.io/tx/0x94c4d19c562363951d099ff913658bc3122b4f96439f4d29790217e5862967f1) |
+| agent: withdraw 0.010000 USDC | [0xac9ef204…](https://explorer.arc.io/tx/0xac9ef2042d3981a69227ad9c3c9e6a2ed6c0dd38df8fc4638cab053a0f286dbb) |
+
 ## Arc Mainnet: owner and dealer separated (R6), 2026-12-09
 
 The owner `0x825E…de5B` allowlisted a separate dealer, the project's MetaMask wallet `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`, then removed itself from the dealer allowlist. Afterwards `dealers(0x7aC0…)` is true and `dealers(owner)` is false. Script: `scripts/mainnet-dealer.ts`.

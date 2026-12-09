@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "step": "Owner: send 0.02 USDC gas money to agent",
+      "from": "0x825E71195C33d7979052639f53Ad5d3f8fDcde5B",
+      "hash": "0x18f7953f619414e6ec2eabf3fe291fc5a5e5215cebe9cb3e7d59f1d11f94b1d4",
+      "status": "success"
+    },
+    {
+      "step": "hedger: allow 0.020000 USDC",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xc3c5e41cc4e8d22a05fab7664309e7676d23d40516614d44feb5095cebb987d1",
+      "status": "success"
+    },
+    {
+      "step": "hedger: deposit margin 0.020000 USDC",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x3914bf76f30740009c8230e78e1c724ecd30506fbcf19de3dd038a25f9545c5f",
+      "status": "success"
+    },
+    {
+      "step": "merchant: allow 0.010000 USDC",
+      "from": "0x7Afa01D824b12fcD7a1Fe233ae3Ab801B1961B6c",
+      "hash": "0x79c1da09518653e937038b2f18c6413334c0df2f94f72844da44fdeb93e31c65",
+      "status": "success"
+    },
+    {
+      "step": "merchant: deposit margin 0.010000 USDC",
+      "from": "0x7Afa01D824b12fcD7a1Fe233ae3Ab801B1961B6c",
+      "hash": "0x6fe0482a05e42c9a3100a599d4f2e9f49ce8498d223d9231bd72acfc5f4b76a6",
+      "status": "success"
+    },
+    {
+      "step": "agent: allow 0.010000 USDC",
+      "from": "0x08f5e6FC8288cd222260247105a26FF4025962A5",
+      "hash": "0xeb7e53a1859f5d3004b5f073f1ece5e084a99f38c24a7b4247ca7a7391098a23",
+      "status": "success"
+    },
+    {
+      "step": "agent: deposit margin 0.010000 USDC",
+      "from": "0x08f5e6FC8288cd222260247105a26FF4025962A5",
+      "hash": "0x6288a3edd243b228eceb028009f4d685d41e4c993294e2e5dfabf9d1f8e6ee14",
+      "status": "success"
+    },
+    {
+      "step": "hedger: lock rate, quote 1",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xbf1490f244deb328c84fd568fd74f0335acde04a3ad82a7ac527721b3f630fc7",
+      "status": "success"
+    },
+    {
+      "step": "hedger: lock rate, quote 2",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x6d984e0ab4834cfe13577c223b509b3bd5db8ac8135361497e95e1e398e4579d",
+      "status": "success"
+    },
+    {
+      "step": "merchant: lock rate, quote 3",
+      "from": "0x7Afa01D824b12fcD7a1Fe233ae3Ab801B1961B6c",
+      "hash": "0x800d5cd471301ad1d26734bbddd54af4e6974787b5bb7a81e44126482daf5f25",
+      "status": "success"
+    },
+    {
+      "step": "agent: lock rate, quote 4",
+      "from": "0x08f5e6FC8288cd222260247105a26FF4025962A5",
+      "hash": "0xd3d8894c45660fa2bd78ebff22ad135d2130c6f0f881f52c0bc96b375f617569",
+      "status": "success"
+    },
+    {
+      "step": "hedger: settle trade #3 (cash)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x204fd02113a8a6e72c15148db628e14b2eb39630aa8afd25e5d2e2d703fa8e9f",
+      "status": "success"
+    },
+    {
+      "step": "hedger: settle trade #4 (cash)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x331c27320e9c8027798ee5d87873d609db0adbdfbab6d99d4b1e2a765a297966",
+      "status": "success"
+    },
+    {
+      "step": "hedger: settle trade #5 (cash)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x6bda4c40469954220c4ee6ac12c9f42b2d57c05dfe2bea042aa0a918eaac0f53",
+      "status": "success"
+    },
+    {
+      "step": "hedger: settle trade #6 (cash)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x5e6183882a7062fd1a7a4041b94b55a1d1deb65f86360fba868f7e385fcb9ab9",
+      "status": "success"
+    },
+    {
+      "step": "hedger: withdraw 0.020000 USDC",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x3930b38923b3dbb0e75599035e6fd9c37ebde0c9cb4459fc8a54a232ff21ad15",
+      "status": "success"
+    },
+    {
+      "step": "merchant: withdraw 0.010000 USDC",
+      "from": "0x7Afa01D824b12fcD7a1Fe233ae3Ab801B1961B6c",
+      "hash": "0x94c4d19c562363951d099ff913658bc3122b4f96439f4d29790217e5862967f1",
+      "status": "success"
+    },
+    {
+      "step": "agent: withdraw 0.010000 USDC",
+      "from": "0x08f5e6FC8288cd222260247105a26FF4025962A5",
+      "hash": "0xac9ef2042d3981a69227ad9c3c9e6a2ed6c0dd38df8fc4638cab053a0f286dbb",
+      "status": "success"
+    }
+  ],
+  "trades": [
+    {
+      "id": "3",
+      "hedger": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "link": 1
+    },
+    {
+      "id": "4",
+      "hedger": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "link": 2
+    },
+    {
+      "id": "5",
+      "hedger": "0x7Afa01D824b12fcD7a1Fe233ae3Ab801B1961B6c",
+      "link": 3
+    },
+    {
+      "id": "6",
+      "hedger": "0x08f5e6FC8288cd222260247105a26FF4025962A5",
+      "link": 4
+    }
+  ]
+}

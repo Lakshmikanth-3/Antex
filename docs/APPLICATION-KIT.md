@@ -9,7 +9,7 @@ Drafts for PRD items R22 (video), R23 (transcript) and R24 (screenshots). Record
 | R1 Fund from any chain (App Kit, CCTP v2) | Done on testnet: Sepolia → Arc, approve/burn/mint (see EVIDENCE.md) |
 | R6 Separate dealer on mainnet | Done 2026-12-09: dealer 0x7aC0…B44A, owner removed from the allowlist (see EVIDENCE.md) |
 | R7 Owner behind a multisig | TODO. Safe is available on Arc Mainnet; steps in EVIDENCE.md |
-| R9 ≥10 mainnet trades, ≥3 wallets | TODO. 2 trades so far, both between project wallets (trade #2 is a full physical delivery, see EVIDENCE.md); real users still needed |
+| R9 ≥10 mainnet trades, ≥3 wallets | 6 mainnet trades (1 physical delivery, 5 cash), 5 wallets, all project-controlled; real users still needed |
 | R2 Circle Wallets (user-controlled, PIN) | Done on testnet: sign-up, deposit, withdraw (see EVIDENCE.md). Mainnet needs a LIVE Circle key |
 | R10 Letters of interest | TODO (0 so far; report honestly) |
 | R13 Test count | Done: 245 passing (`forge test --summary`) |
