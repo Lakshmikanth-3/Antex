@@ -28,6 +28,12 @@ const COPY: Record<Role, { title: string; intro: string; tradesTitle: string; em
   },
 }
 
+/** Three lines for a first visit, before any wallet is connected. */
+const HOW: Record<Role, string[]> = {
+  business: ['Ask a dealer for a EUR/USD rate for a future date.', 'Lock it: you and the dealer each post 5% USDC margin.', 'On the date, USDC and EURC swap at your rate, then withdraw.'],
+  dealer: ['Deposit USDC margin.', 'Sign a quote and send the link to the business.', 'At maturity, deliver your leg, settle and withdraw.'],
+}
+
 /** One dashboard for either side of the market: the step rail first, then only this wallet's trades in that role. */
 export function RoleDashboard({ role }: { role: Role }) {
   const { net } = useNet()
@@ -60,6 +66,7 @@ export function RoleDashboard({ role }: { role: Role }) {
     [role, isConnected, allowed.data, rows, address, bal.data, now],
   )
   const loading = isConnected && (trades.isLoading || bal.isLoading)
+  const needsUsdc = isConnected && !!bal.data && bal.data.walletUsdc === 0n && bal.data.freeUsdc === 0n && rows.length === 0
   const focus = currentStep(steps)
 
   // Step 5 changes its button depending on what is actually due.
@@ -104,11 +111,38 @@ export function RoleDashboard({ role }: { role: Role }) {
 
       {!isConnected ? (
         <Card className="mb-6 text-center">
-          <p className="mb-4 text-ink-2">Connect a wallet to see where you are. The steps below are the same for everyone; your progress comes from your wallet.</p>
+          <ol className="mx-auto mb-5 grid max-w-3xl gap-3 text-left text-sm text-ink-2 sm:grid-cols-3">
+            {HOW[role].map((h, i) => (
+              <li key={h} className="rounded-xl border border-line px-3 py-2">
+                <span className="mr-1.5 font-semibold text-ink">{i + 1}.</span>
+                {h}
+              </li>
+            ))}
+          </ol>
+          <p className="mb-4 text-ink-2">Connect a wallet to start. No wallet yet? Choose Testnet at the top and create a free Circle Wallet.</p>
           <div className="flex justify-center">
             <WalletButton />
           </div>
         </Card>
+      ) : null}
+
+      {needsUsdc ? (
+        <div className="mb-6">
+          <Notice tone="warn" title={`First, get USDC on ${net.label}`}>
+            This wallet has no USDC on {net.label}. Antex needs USDC for margin (5% of the amount you hedge) and for gas.{' '}
+            {net.isMainnet ? 'Bridge USDC you hold on another chain to Arc.' : 'Get free test USDC from the Circle faucet (choose Arc Testnet), or bridge it from another testnet.'}
+            <span className="mt-3 flex flex-wrap gap-2">
+              {!net.isMainnet ? (
+                <a className="inline-flex min-h-[40px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-white" href="https://faucet.circle.com" target="_blank" rel="noopener noreferrer">
+                  Open the faucet
+                </a>
+              ) : null}
+              <Button variant={net.isMainnet ? 'primary' : 'secondary'} onClick={() => navigate('/trades')}>
+                Bridge from another chain
+              </Button>
+            </span>
+          </Notice>
+        </div>
       ) : null}
 
       {role === 'dealer' && isConnected && allowed.data === false ? (

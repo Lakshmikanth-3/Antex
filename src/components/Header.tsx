@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { WalletButton } from './WalletButton'
-import { RoleSwitch } from './RoleSwitch'
 import { useRole } from '@/hooks/useRole'
 import { clsx } from 'clsx'
 import { Link, useLocation } from '@/lib/router'
@@ -10,8 +9,7 @@ const NAV = [
   { to: '/business', label: 'Business', also: ['/', '/hedge', '/quote'] },
   { to: '/dealer-desk', label: 'Dealer', also: ['/dealer'] },
   { to: '/trades', label: 'My trades' },
-  { to: '/refusal', label: 'Refusal room' },
-  { to: '/proof', label: 'Proof' },
+  { to: '/proof', label: 'Proof', also: ['/refusal'] },
   { to: '/admin', label: 'Admin / demo', testnetOnly: true },
 ]
 
@@ -32,11 +30,6 @@ export function Header() {
           Arc mainnet selected. Transactions move real funds and cannot be reversed.
         </div>
       ) : null}
-      <div className="border-b border-line bg-surface/60">
-        <div className="mx-auto flex max-w-6xl items-center px-4 py-1.5">
-          <RoleSwitch />
-        </div>
-      </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/logo.png" alt="Antex logo" className="h-9 w-9 rounded-lg" />

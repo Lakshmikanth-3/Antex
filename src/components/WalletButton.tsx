@@ -4,6 +4,9 @@ import { ConnectKitButton } from 'connectkit'
 import { useAccount, useConnect, useConnectors } from 'wagmi'
 import { useNet } from '@/hooks/network'
 import { circleLoginMode, circleWalletsEnabled, ensureWallet, signInWithEmail, signInWithPin, signOutCircle, useCircleSession } from '@/lib/circle/userWallet'
+
+/** Circle Wallets on Arc Mainnet need a LIVE Circle API key on the server; set VITE_CIRCLE_MAINNET=true once it is in place. */
+const circleOnMainnet = (import.meta.env as Record<string, string | undefined>).VITE_CIRCLE_MAINNET === 'true'
 import { describeCircleError, isEmail } from '@/lib/circle/policy'
 import { shortAddr } from '@/lib/math'
 import { Button, inputClass } from './ui'
@@ -33,6 +36,7 @@ export function WalletButton({ className }: { className?: string }) {
 }
 
 function WalletChooser({ onClose }: { onClose: () => void }) {
+  const { net } = useNet()
   const connectors = useConnectors()
   const { connectAsync, isPending, error, variables } = useConnect()
   const [message, setMessage] = useState<string>()
@@ -102,7 +106,11 @@ function WalletChooser({ onClose }: { onClose: () => void }) {
             </li>
           ))}
         </ul>
-        {circleWalletsEnabled ? circleLoginMode === 'email' ? <EmailSignIn onDone={onClose} /> : <PinSignIn onDone={onClose} /> : null}
+        {circleWalletsEnabled && (!net.isMainnet || circleOnMainnet) ? (
+          circleLoginMode === 'email' ? <EmailSignIn onDone={onClose} /> : <PinSignIn onDone={onClose} />
+        ) : circleWalletsEnabled ? (
+          <p className="mt-4 border-t border-line pt-4 text-sm text-muted">No wallet? Switch to Testnet at the top to create a free Circle Wallet and try Antex.</p>
+        ) : null}
         {message || error ? (
           <p className="mt-3 text-sm text-danger" role="alert">
             {message ?? 'Could not connect.'}

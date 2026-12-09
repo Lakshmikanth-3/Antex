@@ -1,3 +1,4 @@
+import { Link } from '@/lib/router'
 import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { clsx } from 'clsx'
@@ -205,6 +206,9 @@ export function Proof() {
             245 Foundry tests, {SCENARIOS.filter((s) => s.expected).length} refusal cases. Contracts, tests and this app were built in Arc Studio.
           </p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            <Link className="font-semibold text-accent-hover underline-offset-2 hover:underline" to="/refusal">
+              Refusal room: attacks the contract rejects
+            </Link>
             <a className="inline-flex items-center gap-1 font-semibold text-accent-hover underline-offset-2 hover:underline" href={STUDIO_URL} target="_blank" rel="noopener noreferrer">
               Arc Studio project <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             </a>
