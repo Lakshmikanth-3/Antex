@@ -36,7 +36,7 @@ const pc = createPublicClient({ chain: arc, transport: http() })
 const wc = (a: typeof dealer) => createWalletClient({ account: a, chain: arc, transport: http() })
 const t = tenorCalls(TENOR)
 const read = <T>(functionName: string, args: unknown[] = []) =>
-  pc.readContract({ address: TENOR, abi: tenorAbi, functionName: functionName as never, args: args as never }) as Promise<T>
+  pc.readContract({ address: TENOR, abi: tenorAbi, functionName: functionName as never, args }) as Promise<T>
 const bal = (token: Address, who: Address) => pc.readContract({ address: token, abi: erc20Abi, functionName: 'balanceOf', args: [who] })
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
