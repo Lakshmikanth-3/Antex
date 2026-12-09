@@ -74,6 +74,23 @@ Trade #2 on the live Antex contract (`0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212
 | Hedger: withdraw USDC margin | [0x0935e153…](https://explorer.arc.io/tx/0x0935e1534a4e7c6114264c7e64e9a6b96c5471c8599be01df2bd2eee2e2be3d1) |
 | Hedger: withdraw EURC | [0x3170c197…](https://explorer.arc.io/tx/0x3170c19712a841a1d67bad54890f0286a145d29a92f02122671f3654cba97271) |
 
+## Arc Mainnet: owner and dealer separated (R6), 2026-12-09
+
+The owner `0x825E…de5B` allowlisted a separate dealer, the project's MetaMask wallet `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`, then removed itself from the dealer allowlist. Afterwards `dealers(0x7aC0…)` is true and `dealers(owner)` is false. Script: `scripts/mainnet-dealer.ts`.
+
+| Step | Tx |
+| --- | --- |
+| setDealer(0x7aC0…B44A, true) | [0xd0ced4c6…](https://explorer.arc.io/tx/0xd0ced4c6acbb84ca15d5d05dfbc1cb001af75f05e5efde52855c4a56ccd698b5) |
+| setDealer(owner, false) | [0x6d1017fa…](https://explorer.arc.io/tx/0x6d1017faa563b8d7b9fe52fef7c9ad8176ff623b9e9f3e7e6236935145228028) |
+
+## Owner multisig (R7): not done yet
+
+`owner()` is still the single key `0x825E…de5B`. Safe supports Arc Mainnet (chain 5042 is listed by safe-config.safe.global, and the Safe singleton and proxy factory are deployed there), so the move is possible. The contract uses Ownable2Step:
+
+1. Create a Safe on Arc at https://app.safe.global (for example 2 of 3 signers).
+2. The owner calls `transferOwnership(safe)`.
+3. The Safe executes `acceptOwnership()` on the Antex contract. Only then does `owner()` change.
+
 ## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
 
 1 USDC bridged from Ethereum Sepolia to the same wallet on Arc Testnet (`0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`) through the app's Fund from any chain panel with MetaMask. Circle's attestation completed (source domain 0 → destination domain 26). The SDK's own mint step failed because the wallet had not yet allowed this site on Arc Testnet; the app then finished the transfer itself with Circle's attestation (`receiveMessage` on Arc's MessageTransmitterV2), which is now built into the panel as **Finish transfer**.
