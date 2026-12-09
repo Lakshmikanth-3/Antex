@@ -3,12 +3,10 @@ import { useYield, type VaultKind } from '@/hooks/data'
 import { useTx } from '@/hooks/useTx'
 import { tenorCalls } from '@/lib/calls'
 import { fmtToken } from '@/lib/math'
-import { Badge, Button, Notice, TxStatus } from './ui'
+import { Badge, Button, TxStatus } from './ui'
 
-/** What the configured vault is called in the UI. The testnet mock is always labelled as such. */
-export const vaultLabel = (kind: VaultKind | undefined) => (kind === 'usyc' ? 'Circle USYC' : kind === 'mock' ? 'Mock USYC (testnet)' : 'Yield vault')
-
-export const fmtApy = (bps: bigint) => `${(Number(bps) / 100).toFixed(2)}%`
+/** What the configured vault is called in the UI. */
+export const vaultLabel = (kind: VaultKind | undefined) => (kind === 'usyc' ? 'Circle USYC' : 'Yield vault')
 
 /** Per-account opt-in for earning yield on free (not locked) margin. Locked trade margin always stays plain USDC. */
 export function YieldPanel() {
@@ -35,8 +33,7 @@ export function YieldPanel() {
             Earn yield on idle margin ({vaultLabel(d.kind)})
           </div>
           <p className="mt-0.5 text-xs text-muted">
-            Free margin is held in {vaultLabel(d.kind)}
-            {d.kind === 'mock' ? ` at ${fmtApy(d.apyBps)} APY` : ''}. Margin locked in a trade stays plain USDC and earns nothing.
+            Free margin is held in {vaultLabel(d.kind)}. Margin locked in a trade stays plain USDC and earns nothing.
           </p>
         </div>
         <button
@@ -106,13 +103,6 @@ export function YieldPanel() {
       ) : null}
       {!d.active && !d.mode ? (
         <p className="mt-3 text-xs text-muted">New yield deposits are paused by the contract owner. Withdrawals still work.</p>
-      ) : null}
-      {d.kind === 'mock' && d.shortfall > 0n ? (
-        <div className="mt-3">
-          <Notice tone="warn" title="Demo vault reserve is not fully funded">
-            The testnet mock vault only pays accrued yield out of USDC that was funded to it. Settlement, marking and close-out never wait on the vault.
-          </Notice>
-        </div>
       ) : null}
       <TxStatus state={state} />
     </div>

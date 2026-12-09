@@ -10,13 +10,12 @@ const NAV = [
   { to: '/dealer-desk', label: 'Dealer', also: ['/dealer'] },
   { to: '/trades', label: 'My trades' },
   { to: '/proof', label: 'Proof', also: ['/refusal'] },
-  { to: '/admin', label: 'Admin / demo', testnetOnly: true },
 ]
 
 export function Header() {
   const { net, setKey } = useNet()
   const { path } = useLocation()
-  const items = NAV.filter((n) => !n.testnetOnly || !net.isMainnet)
+  const items = NAV
   const [role, setRole] = useRole()
   // Opening a side's dashboard directly (a bookmark, a link) also switches the role switch to that side.
   useEffect(() => {

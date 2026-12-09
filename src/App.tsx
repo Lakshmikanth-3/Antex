@@ -7,7 +7,6 @@ import { Dealer } from '@/components/Dealer'
 import { QuotePage } from '@/components/QuotePage'
 import { Trades } from '@/components/Trades'
 import { Refusal } from '@/components/Refusal'
-import { Admin } from '@/components/Admin'
 import { Proof } from '@/components/Proof'
 import { RoleDashboard } from '@/components/Dashboard'
 import { useRole } from '@/hooks/useRole'
@@ -32,7 +31,6 @@ function Routes() {
   if (path.startsWith('/dealer-desk')) return <RoleDashboard role="dealer" />
   if (path.startsWith('/dealer')) return <Dealer />
   if (path.startsWith('/refusal')) return <Refusal />
-  if (path.startsWith('/admin')) return <Admin />
   if (path.startsWith('/hedge')) return <Hedge />
   if (path.startsWith('/business')) return <RoleDashboard role="business" />
   return <RoleDashboard role={role} />

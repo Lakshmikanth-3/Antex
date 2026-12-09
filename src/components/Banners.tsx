@@ -37,7 +37,7 @@ export function Banners() {
         <Notice tone="warn" title="Price feed is stale">
           The EUR/USD feed was last updated {fmtDuration(spot.data.age)} ago, which is older than the contract allows. Quotes, marks and
           cash settlement revert until it is refreshed.
-          {!net.isMainnet ? ' The owner can push a new price from Admin / demo.' : ''}
+          {!net.isMainnet ? ' Testnet uses a test price feed that only its owner can refresh; real trades run on Mainnet with Chainlink.' : ''}
         </Notice>
       ) : null}
     </div>

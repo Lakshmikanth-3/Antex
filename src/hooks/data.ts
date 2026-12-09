@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { erc20Abi, type Address, type ContractFunctionReturnType } from 'viem'
 import { tenorAbi } from '@/lib/tenorAbi'
 import { feedAbi } from '@/lib/feedAbi'
-import { vaultAbi } from '@/lib/vaultAbi'
 import { usycAdapterAbi } from '@/lib/usycAdapterAbi'
 import { decodeRevert } from '@/lib/errors'
 import { nowSec } from '@/lib/math'
@@ -104,11 +103,11 @@ export function useBalances(account?: Address) {
   })
 }
 
-export type VaultKind = 'usyc' | 'mock' | 'unknown'
+export type VaultKind = 'usyc' | 'unknown'
 
 /**
  * Yield-bearing margin state for one account. The vault is whatever the Tenor owner configured: the Circle USYC adapter
- * (detected by its teller()) or the testnet mock. Idle when no vault is configured.
+ * (detected by its teller()). Idle when no vault is configured.
  */
 export function useYield(account?: Address) {
   const { net, client } = useNet()
@@ -127,10 +126,9 @@ export function useYield(account?: Address) {
       const holder = account as Address
       const acct = <T,>(zero: T, read: () => Promise<T>): Promise<T> => (account ? read() : Promise.resolve(zero))
       const adapter = { address: vault, abi: usycAdapterAbi } as const
-      const mockV = { address: vault, abi: vaultAbi } as const
       const kind: VaultKind = await client.readContract({ ...adapter, functionName: 'teller' }).then(
         () => 'usyc' as const,
-        () => client.readContract({ ...mockV, functionName: 'apyBps' }).then(() => 'mock' as const, () => 'unknown' as const),
+        () => 'unknown' as const,
       )
       const [mode, shares, free, inVault, earned, plain] = await Promise.all([
         acct(false, () => client.readContract({ ...t, functionName: 'yieldMode', args: [holder] })),
@@ -142,14 +140,6 @@ export function useYield(account?: Address) {
       ])
       // USDC paid for 1 whole USYC (6 decimals) at the Teller's price, read through the adapter.
       const usycPrice = kind === 'usyc' ? await client.readContract({ ...adapter, functionName: 'convertToAssets', args: [1_000_000n] }).catch(() => undefined) : undefined
-      const mock =
-        kind === 'mock'
-          ? await Promise.all([
-              client.readContract({ ...mockV, functionName: 'apyBps' }),
-              client.readContract({ ...mockV, functionName: 'reserveShortfall' }),
-              client.readContract({ ...mockV, functionName: 'owner' }),
-            ])
-          : undefined
       return {
         vault,
         kind,
@@ -161,9 +151,6 @@ export function useYield(account?: Address) {
         earned,
         plain,
         usycPrice,
-        apyBps: mock?.[0] ?? 0n,
-        shortfall: mock?.[1] ?? 0n,
-        owner: mock?.[2],
       }
     },
   })
