@@ -1,65 +1,89 @@
 # Antex demo video: transcript
 
-Video: `Antex-demo-live.mp4`, 4:40. Narrated with a text-to-speech voice (Microsoft David). The live section is a full-screen recording of trade #7 on Arc Mainnet made on 2026-12-09, sped up about 3x, with the MetaMask side panel cropped out (each step was approved in MetaMask).
+Video: `Antex-demo-final.mp4`, 4:49. Narrated with a text-to-speech voice (Microsoft David). Sections 10 to 18 are a full-screen recording of trade #8 on Arc Mainnet (2026-12-09), with the MetaMask side panel visible; waiting time is cut and some steps play up to 3x faster.
 
 Circle products and where they are in the code: USDC (contracts/Tenor.sol: depositMargin line 450, open 577, mark 643, settle 829), EURC (Tenor.sol settle 829), CCTP v2 via App Kit (src/lib/circle/fundMargin.ts: fundMarginFromChain line 201), Circle Wallets user-controlled (api/circle/execute.ts, session.ts; src/lib/circle/userWallet.ts: signInWithEmail line 111, sendCircleCall 151), USYC (contracts/adapters/USYCYieldVault.sol: deposit line 67, redeem 82; Tenor.sol setYieldMode 331).
 
 ## 1. slide1
 
-This is Antex, a euro dollar FX forward on Arc, built with Circle's USDC and EURC, by Lakshmi Kanth S and team. In the next five minutes: the problem, our solution, the architecture and code, a live trade on Arc mainnet, and our plan.
+This is Antex, a euro dollar FX forward on Arc, built with Circle's USDC and EURC, by Lakshmi Kanth S and team. We will cover the problem, our solution, the code, a live trade on Arc mainnet, and our plan.
 
 ## 2. slide2
 
-A small business that invoices in dollars but pays its staff and suppliers in euros loses money when the exchange rate moves before the payment arrives. Large companies lock a rate with an FX forward. But banks only offer forwards to clients with a credit line, large minimums and opaque pricing, so most small businesses stay exposed.
+A small business that invoices in dollars but pays costs in euros loses money when the exchange rate moves before payment. Banks offer FX forwards to lock a rate, but only with a credit line, large minimums and opaque pricing, so most small businesses stay exposed.
 
 ## 3. slide3
 
-Antex gives them the same tool on chain. A dealer signs a quote with a rate and a date, and the business locks it in a smart contract that no one can change. Instead of a credit line, both sides post five percent margin in USDC. The contract marks the trade against Chainlink, makes margin calls if the market moves, and at the end date swaps USDC for EURC at the locked rate, or settles the difference in USDC.
+Antex puts the forward on chain. A dealer signs a quote, the business locks the rate in a smart contract, and both post five percent margin in USDC instead of a credit line. The contract marks against Chainlink, makes margin calls, and at maturity swaps USDC for EURC, or settles the difference in USDC.
 
 ## 4. slide5
 
-This needs Circle and Arc. A forward needs two real currencies on one chain: USDC for dollars and EURC for euros, both fully reserved. And on Arc, gas is paid in USDC, fees are under a cent, and finality is fast, so fair settlement works even for small amounts.
+This needs Circle and Arc: USDC and EURC are two fully reserved currencies on one chain, and Arc charges gas in USDC, under a cent, with fast finality.
 
 ## 5. 08-architecture
 
-The architecture: a React web app talks to one smart contract on Arc. Users connect with MetaMask or a Circle wallet. Margin can come from any chain through CCTP, and prices come from Chainlink.
+A React app talks to one contract on Arc. Users connect with MetaMask or a Circle wallet, margin can arrive from any chain through CCTP, and prices come from Chainlink.
 
-## 6. 02-usdc-margin
+## 6. 01-usdc-eurc-settle
 
-In the contract, deposit margin pulls USDC from the user as collateral, and free margin can be withdrawn at any time.
+In the contract, deposit margin pulls USDC as collateral, and settle swaps USDC and EURC atomically, or pays the difference in USDC.
 
-## 7. 01-usdc-eurc-settle
+## 7. 03-cctp-app-kit
 
-Settle, at maturity, swaps USDC and EURC atomically, or pays the difference in USDC. Both legs move, or nothing moves.
+Circle App Kit with CCTP version two burns USDC on another chain and mints it on Arc, into the user's own wallet.
 
-## 8. 03-cctp-app-kit
+## 8. 05-circle-wallets-server
 
-Circle App Kit with CCTP version two brings the user's USDC from another chain: burned there, attested by Circle, and minted on Arc into the user's own wallet.
+Circle Wallets, user controlled, let a business sign in with email and approve each allowlisted Antex call with a PIN. This runs on testnet.
 
-## 9. 05-circle-wallets-server
+## 9. 07-usyc-adapter
 
-Circle Wallets, user controlled: the server asks Circle for a contract execution challenge, only allowlisted calls to Antex are accepted, and the user approves each one with a PIN. This runs on testnet today.
+And idle margin can earn USYC yield through Circle's Teller, on testnet.
 
-## 10. 07-usyc-adapter
+## 10. Live on Arc Mainnet (recording)
 
-And idle margin can earn yield in USYC through Circle's Teller, with an adapter Circle allowlisted on testnet.
+Now a live trade on Arc mainnet, with real USDC. On the dealer desk, the allowlisted dealer has filled in a quote and clicked Sign quote, so MetaMask asks for a typed EIP-712 signature, which costs no gas. The quote is zero point two USDC notional, maturing a few minutes from now, at the fair forward rate, and cash settled. Once signed, it becomes a shareable link that holds the quote and the signature, and nothing secret.
 
-## 11. Live trade on Arc Mainnet (screen recording)
+## 11. Live on Arc Mainnet (recording)
 
-Now a live trade on Arc mainnet, recorded on December ninth. On the dealer desk, our allowlisted dealer sets a notional of zero point two USDC, a maturity, a rate inside the allowed band, and cash settlement, then signs the quote in MetaMask. It is a typed signature, so it costs no gas. The signed quote becomes a link. A business opens it with its own wallet, and the page checks the signature, the dealer allowlist, the rate band and both margins. One click on Lock rate runs three steps: allow USDC, deposit margin, and open the trade, each approved in MetaMask for about one cent of gas, paid in USDC. Trade number seven is now open on chain, and My trades shows the live mark to market and margin health. At maturity, the business clicks Settle, and the contract cash settles in USDC. Then Withdraw everything returns the margin to the wallet. Quote, open, settle and withdraw, all on Arc mainnet with real USDC.
+The business opens the link, and switches MetaMask to its own wallet. The quote page shows the position, the locked rate, the maturity and the margin, and it checks everything before any money moves: the signature matches the dealer, the dealer is on the allowlist, the quote is fresh and unused, the rate is inside today's band, and both sides have the margin.
 
-## 12. slide4
+## 12. Live on Arc Mainnet (recording)
 
-That makes seven mainnet trades, including one physical delivery where USDC and EURC swapped in a single transaction. The contract source is verified on the Arc explorer, and the owner is a two of two Safe multisig. To be clear, all seven trades are between our own test wallets. We have no outside users yet.
+Lock rate runs two steps, and each one is approved in MetaMask. First, deposit zero point zero one USDC of margin. Second, open the trade at the dealer's signed rate. Each transaction costs about one cent of gas, paid in USDC on Arc, and confirms in under a second.
 
-## 13. 12-app-refusal
+## 13. Live on Arc Mainnet (recording)
 
-The Refusal room replays eight attacks against the live contract, such as a forged signature or settling twice, and shows each one refused. We have 245 automated tests, and no external audit yet.
+Trade number eight is now open on chain. My trades shows the live mark to market, the margin each side has posted, and a margin health bar, so the business always knows where it stands.
 
-## 14. slide8
+## 14. Live on Arc Mainnet (recording)
 
-Our plan: first, a third party audit, and version two with a fee of zero point one percent per trade. Second, Circle Wallets on mainnet, so businesses onboard with just an email. Third, a pilot with real businesses, funding margin from any chain with CCTP. Fourth, USYC yield on mainnet, more dealers, and Circle Gateway and StableFX for liquidity.
+Anyone can check this on the Arc explorer. The Antex contract source code is verified, with an exact match, so the code that runs is the code in our repository.
 
-## 15. slide10
+## 15. Live on Arc Mainnet (recording)
 
-We are asking for a grant to fund the security audit and the legal review, plus support from the Circle and Arc network: introductions to dealers, access to StableFX, and USYC on mainnet. Antex. Lock your exchange rate, with Circle money on Arc. Thank you.
+The Proof page reads every Antex event straight from the chain. It shows the trust settings, the owner, which is a two of two Safe multisig, and the totals: eight trades opened, six cash settled, and one physical delivery.
+
+## 16. Live on Arc Mainnet (recording)
+
+The Refusal room replays attacks against the live contract as simulations, such as a forged signature, a replayed quote, or settling early. Here, trying to settle a trade twice is refused with the error Already Settled.
+
+## 17. Live on Arc Mainnet (recording)
+
+Now the trade has reached maturity. The business clicks Settle on My trades and approves it in MetaMask. The contract compares the locked rate with the price and cash settles the difference in USDC. Settle is confirmed.
+
+## 18. Live on Arc Mainnet (recording)
+
+Finally, Withdraw everything returns the margin to the business wallet, also approved in MetaMask. That is the full lifecycle, quote, open, settle and withdraw, live on Arc mainnet with real USDC.
+
+## 19. slide4
+
+In total there are eight mainnet trades, including one physical delivery of USDC for EURC in a single transaction. All are between our own test wallets so far, and there is no external audit yet.
+
+## 20. slide8
+
+Next: a third party audit and a zero point one percent fee, Circle Wallets on mainnet, a pilot with real businesses funding margin through CCTP, and USYC yield, Gateway and StableFX.
+
+## 21. slide10
+
+We are asking for a grant for the audit and legal review, and support from the Circle and Arc network. Antex: lock your exchange rate with Circle money on Arc. Thank you.

@@ -114,6 +114,17 @@ Recorded for the demo video. Dealer: MetaMask Account 1 `0x7aC0…B44A` signed t
 | Settle at maturity (cash) | [0x79b66db0…](https://explorer.arc.io/tx/0x79b66db0cf7ba9f1a642fa71b5c5f2fead9359e5ff5a6007c7190dab7dbc0ddf) |
 | Withdraw margin | [0x014875e0…](https://explorer.arc.io/tx/0x014875e09512ab5262cec955784a2ca55b2225db324664ef1ce7a478674ccc91) |
 
+## Arc Mainnet: trade #8, the demo video recording, 2026-12-09
+
+Recorded full screen for the grant demo video (`Antex-demo-final.mp4`). Same wallets as trade #7 (dealer `0x7aC0…B44A`, business `0xaF85…A356`, both project wallets). Cash-settled, 0.2 USDC at 1.08880.
+
+| Step | Tx |
+| --- | --- |
+| Deposit margin 0.01 USDC | [0x6fdc41b7…](https://explorer.arc.io/tx/0x6fdc41b7c16b8a028109a18ef2cbff2423c70a626f1800d375e7ba3d6f7aa563) |
+| Lock rate (open trade #8) | [0x846e9b23…](https://explorer.arc.io/tx/0x846e9b23812acdae27b716d8ea7c05fc315dc9f271586280b292e35357a87881) |
+| Settle at maturity (cash) | [0x6dff732c…](https://explorer.arc.io/tx/0x6dff732ccdb806b4ed7b5a219114083c297eb6c4b4a0ff3dda60ca33e28fadc5) |
+| Withdraw margin | [0x47492225…](https://explorer.arc.io/tx/0x47492225cb1cf721d3d9bee4437ae4517e3a93fa3fa1bdc4db719ee24985bc49) |
+
 ## Arc Mainnet: owner and dealer separated (R6), 2026-12-09
 
 The owner `0x825E…de5B` allowlisted a separate dealer, the project's MetaMask wallet `0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`, then removed itself from the dealer allowlist. Afterwards `dealers(0x7aC0…)` is true and `dealers(owner)` is false. Script: `scripts/mainnet-dealer.ts`.
