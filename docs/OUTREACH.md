@@ -8,7 +8,7 @@ Status on 2026-12-09:
 | --- | --- | --- | --- |
 | 1 | Services business with international clients | Potential user | Interested. Asked how the rate is locked, how collateral works and what happens on large market moves; answered, demo call offered |
 | 2 | Business | Potential user | Declined: not enough EUR/USD exposure |
-| 3 | Business | Letter of interest | Considering it. Asked whether the letter is binding and whether their name would be public; clarified (non-binding, shared only with grant reviewers) |
+| 3 | Business | Letter of interest | Approved the wording; arranging for a signatory to sign on company letterhead. Signed letter not yet received |
 | 4 | Individual | Tester | Agreed to test the app |
 | 5 | Law firm | Legal review (R21) | Proposed a structured review of 7 areas (classification, authorisation, USDC/EURC settlement, KYC/AML, cross-border FX, user terms, geographic limits); scope and fee requested |
 
