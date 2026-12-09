@@ -123,6 +123,10 @@ The Antex mainnet contract is now owned by a Safe multisig on Arc Mainnet, [`0x8
 
 Check: `owner()` returns the Safe and `pendingOwner()` returns zero.
 
+## Source verification, 2026-12-09
+
+The mainnet contract's source is verified on the Arc explorer with an **exact match** (Tenor, solc v0.8.28+commit.7893614a, optimizer 200 runs, cancun, MIT): https://explorer.arc.io/address/0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212?tab=contract. Input files: `docs/verify/`.
+
 ## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
 
 1 USDC bridged from Ethereum Sepolia to the same wallet on Arc Testnet (`0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`) through the app's Fund from any chain panel with MetaMask. Circle's attestation completed (source domain 0 → destination domain 26). The SDK's own mint step failed because the wallet had not yet allowed this site on Arc Testnet; the app then finished the transfer itself with Circle's attestation (`receiveMessage` on Arc's MessageTransmitterV2), which is now built into the panel as **Finish transfer**.

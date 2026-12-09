@@ -15,6 +15,7 @@ Antex is a deliverable EUR/USD FX forward on Arc. A business (the hedger) and an
 | Live app | https://antex-fx.vercel.app |
 | Source code | https://github.com/Lakshmikanth-3/Antex |
 | Mainnet contract (Arc, chain 5042) | https://explorer.arc.io/address/0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212 |
+| Source verified on the explorer (exact match, 2026-12-09) | https://explorer.arc.io/address/0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212?tab=contract |
 | Owner (Safe multisig, 2 of 2) | https://explorer.arc.io/address/0x8E0C6d216e8e36200d4981ede144FDC061d6eB16 |
 | Testnet contract (Tenor v2) | https://explorer.testnet.arc.io/address/0xfa9d0a455959c5fa6e57b4e3fdee9b062bacc3ee |
 | Evidence log (every tx) | [EVIDENCE.md](EVIDENCE.md) |
@@ -91,7 +92,6 @@ All 6 mainnet trades are between wallets the project controls. They show that th
 ## 8. Known limits and risks
 
 - No third-party audit yet. It is planned as milestone 1 of the grant.
-- The mainnet contract is not verified on the Arc explorer, so its source can't be read there.
 - USYC yield runs only on testnet. Mainnet needs Circle's allowlist.
 - One dealer today. A per-trade cap of 50 USDC limits the risk.
 - The testnet price feed is a test feed that only its owner can refresh.
