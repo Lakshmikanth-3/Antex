@@ -56,6 +56,24 @@ End state: Antex holds 0 USDC and 0 vault shares; adapter holds 0 USYC.
 - The Teller checks permission on both the holder and the redeem receiver, so the adapter redeems to itself and forwards plain USDC. Only the adapter needs allowlisting; Antex and its users do not.
 - USYC price at test time: 1.141868 USDC; yield 3.778% gross / 3.4% net (Hashnote portal).
 
+## Arc Mainnet: physical delivery end to end, 2026-12-09
+
+Trade #2 on the live Antex contract (`0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212`): 0.15 USDC sold for 0.138248 EURC at 1.08500 (Chainlink EUR/USD), physically delivered in one `settle` transaction. Run with `bun run scripts/mainnet-proof.ts --send`; raw output in `docs/mainnet-proof.json`.
+
+**Both sides are wallets controlled by the project** (dealer [`0x825E…de5B`](https://explorer.arc.io/address/0x825E71195C33d7979052639f53Ad5d3f8fDcde5B), hedger [`0x4B1b…7772`](https://explorer.arc.io/address/0x4B1ba4b37ce828cE81280B65A1228cFeE6907772)). This shows the contract works on mainnet with real USDC and EURC. It is not user adoption and does not count toward the "10 trades from 3 wallets" goal.
+
+| Step | Tx |
+| --- | --- |
+| Hedger: allow USDC (margin + USD leg) | [0xa8aca2fd…](https://explorer.arc.io/tx/0xa8aca2fd5535989a52c56cd54e8889879326ca98ecd64c8237d02b3cc8a9d8fb) |
+| Hedger: deposit margin 0.007500 USDC | [0xe014e1e4…](https://explorer.arc.io/tx/0xe014e1e4cab35eed67c7bd21fdfbfd7020b7601130bc5014cebd327c080f2da9) |
+| Hedger: lock rate (open) | [0xfd09d658…](https://explorer.arc.io/tx/0xfd09d658afdb44f98fa0441a7aa5b37372010d2ef018f52352a4df80be683905) |
+| Hedger: fund USDC leg | [0xdef028d1…](https://explorer.arc.io/tx/0xdef028d10db957c54c44b606e1f139d4f2d40185d30bf9610343039484fcc17b) |
+| Dealer: allow EURC 0.138248 | [0x8dda656f…](https://explorer.arc.io/tx/0x8dda656fb1ea98c78d5236a9e52a915ee69e885d3d16d28373262fd21b8d9db5) |
+| Dealer: fund EURC leg | [0x5f28a3e9…](https://explorer.arc.io/tx/0x5f28a3e9d4035393b0740a8f91d5d181502db5f8e6a94d7b78a2b09605532616) |
+| Anyone: settle (atomic USDC/EURC swap) | [0x42177ef4…](https://explorer.arc.io/tx/0x42177ef43d2df99917c77d0eeec972ba7a82c7abd192f88713c2058ca807924f) |
+| Hedger: withdraw USDC margin | [0x0935e153…](https://explorer.arc.io/tx/0x0935e1534a4e7c6114264c7e64e9a6b96c5471c8599be01df2bd2eee2e2be3d1) |
+| Hedger: withdraw EURC | [0x3170c197…](https://explorer.arc.io/tx/0x3170c19712a841a1d67bad54890f0286a145d29a92f02122671f3654cba97271) |
+
 ## Fund from any chain (Circle App Kit, CCTP v2): Ethereum Sepolia → Arc Testnet, 2026-12-08
 
 1 USDC bridged from Ethereum Sepolia to the same wallet on Arc Testnet (`0x7aC046dE516A8EAAA359b87269E9528d60e0B44A`) through the app's Fund from any chain panel with MetaMask. Circle's attestation completed (source domain 0 → destination domain 26). The SDK's own mint step failed because the wallet had not yet allowed this site on Arc Testnet; the app then finished the transfer itself with Circle's attestation (`receiveMessage` on Arc's MessageTransmitterV2), which is now built into the panel as **Finish transfer**.

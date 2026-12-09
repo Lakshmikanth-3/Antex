@@ -1,0 +1,76 @@
+{
+  "network": "Arc Mainnet (5042)",
+  "tenor": "0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212",
+  "tradeId": "2",
+  "dealer": "0x825E71195C33d7979052639f53Ad5d3f8fDcde5B",
+  "hedger": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+  "notionalUsd6": "150000",
+  "rate": "1085000289002967160",
+  "eurc": "138248",
+  "delivered": true,
+  "rows": [
+    {
+      "step": "Hedger: allow USDC (margin + USD leg)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xa8aca2fd5535989a52c56cd54e8889879326ca98ecd64c8237d02b3cc8a9d8fb",
+      "status": "success",
+      "gasUsed": "38338"
+    },
+    {
+      "step": "Hedger: deposit margin 0.007500 USDC",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xe014e1e4cab35eed67c7bd21fdfbfd7020b7601130bc5014cebd327c080f2da9",
+      "status": "success",
+      "gasUsed": "83850"
+    },
+    {
+      "step": "Hedger: lock rate (open)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xfd09d658afdb44f98fa0441a7aa5b37372010d2ef018f52352a4df80be683905",
+      "status": "success",
+      "gasUsed": "482596"
+    },
+    {
+      "step": "Hedger: fund USDC leg",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0xdef028d10db957c54c44b606e1f139d4f2d40185d30bf9610343039484fcc17b",
+      "status": "success",
+      "gasUsed": "109126"
+    },
+    {
+      "step": "Dealer: allow EURC 0.138248",
+      "from": "0x825E71195C33d7979052639f53Ad5d3f8fDcde5B",
+      "hash": "0x8dda656fb1ea98c78d5236a9e52a915ee69e885d3d16d28373262fd21b8d9db5",
+      "status": "success",
+      "gasUsed": "55437"
+    },
+    {
+      "step": "Dealer: fund EURC leg",
+      "from": "0x825E71195C33d7979052639f53Ad5d3f8fDcde5B",
+      "hash": "0x5f28a3e9d4035393b0740a8f91d5d181502db5f8e6a94d7b78a2b09605532616",
+      "status": "success",
+      "gasUsed": "107533"
+    },
+    {
+      "step": "Anyone: settle (atomic USDC/EURC swap)",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x42177ef43d2df99917c77d0eeec972ba7a82c7abd192f88713c2058ca807924f",
+      "status": "success",
+      "gasUsed": "95968"
+    },
+    {
+      "step": "Hedger: withdraw USDC margin",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x0935e1534a4e7c6114264c7e64e9a6b96c5471c8599be01df2bd2eee2e2be3d1",
+      "status": "success",
+      "gasUsed": "55781"
+    },
+    {
+      "step": "Hedger: withdraw EURC",
+      "from": "0x4B1ba4b37ce828cE81280B65A1228cFeE6907772",
+      "hash": "0x3170c19712a841a1d67bad54890f0286a145d29a92f02122671f3654cba97271",
+      "status": "success",
+      "gasUsed": "64100"
+    }
+  ]
+}
