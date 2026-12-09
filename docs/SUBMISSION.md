@@ -20,8 +20,8 @@ Arc Studio built the contracts (Foundry, 132+ tests including fuzz and invariant
 - Arc Studio project: https://studio.arc.io/app/e5ec61eb-5f78-47d8-8423-d315eba31d29
 - Live app: https://antex-fx.vercel.app
 - Repo: https://github.com/Lakshmikanth-3/Antex
-- Mainnet contract: _fill after deploy_
-- Example mainnet tx: _fill after first mainnet trade_
+- Mainnet contract: https://explorer.arc.io/address/0x17e1835B6af8FaDB2D581a4b3CEE86c8796D4212
+- Example mainnet tx (atomic USDC/EURC settle, trade 2): https://explorer.arc.io/tx/0x42177ef43d2df99917c77d0eeec972ba7a82c7abd192f88713c2058ca807924f
 - Video: _fill_
 - Builder profile: https://github.com/Lakshmikanth-3
 
